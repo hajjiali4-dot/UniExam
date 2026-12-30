@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#17365d">
+<title>نظام إدارة المراقبات الجامعية 3.2</title>
+<style>
+:root{--navy:#17365d;--blue:#2563eb;--bg:#f3f6fb;--line:#dce3ed;--text:#182230;--muted:#64748b;--green:#16834a;--red:#b42318;--amber:#b54708}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.3;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(120deg,#17365d,#245c91);color:#fff;padding:14px max(14px,calc((100% - 1180px)/2))}
+.header-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.header-text{display:flex;flex-direction:column}
+.header-uni{font-size:13px;color:#fde68a;font-weight:800;margin:0 0 3px;letter-spacing:0.2px}
+.header-text h1{margin:0;font-size:22px;line-height:1.2}
+.header-text p{margin:2px 0 0;color:#dbeafe;font-size:13px}
+.user-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.28);border-radius:999px;padding:5px 14px 5px 6px;direction:rtl;user-select:none;flex:none}
+.user-avatar{width:38px;height:38px;border-radius:50%;background:#f59e0b;color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+.user-info{display:flex;flex-direction:column;line-height:1.25;text-align:right}
+.user-name{font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
+.user-role{font-size:11px;color:#cbd5e1;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:6px;max-width:1180px;margin:12px auto 0;padding:0 12px}
+nav button{flex:1;min-width:90px;background:#e8eef7;color:var(--navy);font-size:12px;padding:8px 6px}
+nav button.active{background:var(--navy);color:#fff}
+main{max-width:1180px;margin:12px auto;padding:0 12px}
+.page{display:none}.page.active{display:block}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+h2{font-size:17px;color:var(--navy);margin:0 0 8px}
+h3{font-size:15px;color:var(--navy);margin:10px 0 5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+label{display:block;font-weight:700;font-size:13px;margin-bottom:3px}
+input,textarea,select{width:100%;padding:8px 9px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:#fff;color:var(--text);font-size:14px}
+textarea{min-height:95px;resize:vertical}
+.hint{font-size:11px;color:var(--muted);font-weight:400;display:block}
+.inline{display:flex;align-items:center;gap:8px;margin:6px 0;min-height:44px}
+.inline input{width:auto}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mode-option{position:relative;text-align:center;background:#e8eef7;color:var(--navy);border-radius:9px;padding:12px 6px;margin:0;cursor:pointer;font-size:14px;min-height:44px}
+.mode-option input{position:absolute;opacity:0;pointer-events:none}
+.mode-option:has(input:checked){background:var(--navy);color:#fff}
+.toggle-row{display:flex;align-items:center;gap:9px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:10px;margin:10px 0 0;cursor:pointer;min-height:44px}
+.toggle-row input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.divider{border-top:1px solid var(--line);margin:12px 0 6px}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.day{border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:13px;margin:0;background:#fff;min-height:36px;display:flex;align-items:center}
+.day input{width:auto;margin-left:5px}
+.week-days{border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin:6px 0;background:#f8fafc}
+.week-days h4{margin:0 0 5px;color:var(--navy);font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+button{border:0;border-radius:7px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;min-height:40px}
+button.secondary{background:#e8eef7;color:var(--navy)}
+button.green{background:var(--green)}
+button.danger{background:var(--red)}
+button.small{padding:6px 10px;font-size:12px;min-height:34px}
+button:disabled{opacity:0.5;cursor:not-allowed}
+.note{background:#eff6ff;border:1px solid #bfdbfe;padding:7px 9px;border-radius:7px;font-size:12px;margin-top:7px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.metric{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:7px}
+.metric b{font-size:19px;color:var(--navy);display:block}
+.metric span{font-size:11px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:6px 0;background:#fff}
+th,td{border:1px solid var(--line);padding:5px 7px;text-align:right;vertical-align:top;font-size:12px}
+th{background:#eaf0f8;color:var(--navy)}
+.table-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
+.days-table th{background:var(--navy);color:#fff;text-align:center}
+.days-table td{text-align:center}
+.days-table td:first-child{text-align:right;font-weight:700}
+.days-table tr:nth-child(even) td{background:#f8fafc}
+.days-table .section-row td{background:#dbeafe;color:var(--navy);font-weight:700;text-align:right}
+.load-pill{display:inline-block;min-width:44px;padding:2px 8px;border-radius:999px;font-weight:700}
+.load-high{background:#fee4e2;color:#b42318}
+.load-mid{background:#fef0c7;color:#b54708}
+.load-low{background:#d1fadf;color:#067647}
+.status{padding:7px 9px;border-radius:7px;margin:7px 0;font-weight:700;font-size:13px}
+.ok{background:#ecfdf3;color:#067647}.bad{background:#fef3f2;color:#b42318}
+.warn{background:#fffbeb;color:#92400e}
+.audit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.audit-card{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+.audit-card h3{margin-top:0}
+.audit-card ul{font-size:12px}
+.week-title{background:#17365d;color:#fff;padding:5px 9px;border-radius:6px;margin:12px 0 4px;font-size:14px}
+ul{margin:3px 0;padding-right:18px}li{line-height:1.4}
+.muted{color:var(--muted);font-size:12px}
+.barline{display:flex;align-items:center;gap:7px;margin:3px 0}
+.barname{width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.barbg{height:18px;background:#edf2f7;border-radius:5px;flex:1;overflow:hidden}
+.bar{height:100%;background:#2563eb}.bar.sup{background:#16834a}
+.barvalue{width:40px;font-size:12px;font-weight:700;color:var(--navy)}
+.summary-chart{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:#fff}
+.sat-note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:7px 9px;border-radius:7px;margin-top:9px;font-weight:700;font-size:13px}
+.day-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.day-chip{background:#e8eef7;color:var(--navy);flex:1;min-width:30%;min-height:44px;display:flex;align-items:center;justify-content:center}
+.day-chip.selected{background:var(--red);color:#fff}
+.exemption-item{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:7px;padding:8px 10px;margin:5px 0;font-size:13px}
+.exemption-item button{background:var(--red);padding:5px 10px;min-height:34px}
+.person-chip{display:inline-block;margin:1px 2px;padding:3px 7px;border-radius:5px;font-size:12px;font-weight:700;line-height:1.15;cursor:pointer;min-height:26px;user-select:none;transition:transform 0.1s;white-space:nowrap}
+.person-chip:active{transform:scale(0.95)}
+.chip-head{background:#d1fae5;color:#065f46}
+.chip-mon{background:#dbeafe;color:#1e40af}
+.chip-swap{background:#fef3c7;color:#92400e}
+.chip-missing{background:#fee2e2;color:#991b1b;cursor:default}
+.chip-reserve{background:#e0e7ff;color:#3730a3}
+.schedule-cell{position:relative}
+.schedule-header{text-align:center;margin:0 0 6px;padding:0 0 4px;border-bottom:2px solid var(--navy);line-height:1.05}
+.schedule-title{font-size:18px;font-weight:900;color:var(--navy);margin:0 0 3px;line-height:1.05}
+.schedule-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;font-size:14px;font-weight:800;color:var(--navy);line-height:1.05}
+.schedule-meta span{white-space:nowrap}
+.schedule-meta b{font-weight:900;color:var(--navy)}
+.schedule-table thead th,
+.schedule-table thead th:first-child{background:var(--navy);color:#fff;font-weight:900;text-align:center;padding:3px 5px;line-height:1.15}
+.schedule-table th:first-child,.schedule-table tbody th{position:sticky;right:0;z-index:2}
+.schedule-table tbody th{background:#f8fafc;font-weight:900;text-align:right;padding:3px 5px;line-height:1.15}
+.schedule-table tbody td{font-weight:700;vertical-align:middle;padding:3px 5px;line-height:1.15}
+/* قائمة القاعات */
+.hall-header{display:grid;grid-template-columns:28px 1fr 110px;gap:6px;align-items:center;margin-bottom:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.hall-header span{padding:0 4px}
+.hall-row{display:grid;grid-template-columns:28px 1fr 110px;gap:6px;align-items:center;margin-bottom:6px}
+.hall-idx{font-weight:700;color:var(--muted);text-align:center;font-size:13px}
+.hall-row input{padding:7px 9px}
+.archive-item{border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.archive-item .meta{font-size:12px;color:var(--muted)}
+.card-print{border:2px solid var(--navy);border-radius:8px;padding:12px;margin:10px 0;page-break-inside:avoid;background:#fff}
+.card-print h3{margin:0 0 8px;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:5px}
+.card-print table{font-size:12px}
+.card-print .grid-info{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:12px;margin-bottom:8px}
+.progress-bar{height:26px;background:#edf2f7;border-radius:6px;overflow:hidden;position:relative;margin:8px 0;border:1px solid var(--line)}
+.progress-fill{height:100%;background:linear-gradient(90deg,#2563eb,#17365d);transition:width 0.2s}
+.progress-text{position:absolute;top:0;right:8px;line-height:26px;font-size:12px;color:var(--navy);font-weight:700}
+.holiday-item{display:flex;justify-content:space-between;align-items:center;background:#fef3c7;border-radius:6px;padding:6px 10px;margin:4px 0;font-size:13px}
+.holiday-item button{background:var(--red);padding:4px 9px;font-size:11px;min-height:28px}
+.comp-chip{display:inline-flex;align-items:center;gap:4px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:2px 4px 2px 8px;margin:1px;font-size:12px;white-space:nowrap}
+.comp-del{background:transparent;color:#b42318;padding:0 5px;min-height:22px;font-weight:900;font-size:13px;line-height:1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:1000;display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.modal-content{background:#fff;border-radius:14px 14px 0 0;width:100%;max-width:520px;max-height:85vh;display:flex;flex-direction:column;padding:14px;box-shadow:0 -4px 20px rgba(0,0,0,0.2)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.modal-header h3{margin:0;color:var(--navy);font-size:15px}
+.modal-close{background:transparent;color:var(--muted);font-size:24px;padding:0;min-height:auto;width:32px;height:32px;border-radius:50%}
+.edit-list{flex:1;overflow-y:auto;max-height:50vh;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px}
+.edit-item{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;min-height:50px;transition:background 0.1s}
+.edit-item:hover,.edit-item:active{background:#eff6ff}
+.edit-item.current{background:#dbeafe;font-weight:700}
+.edit-item:last-child{border-bottom:none}
+.modal-actions{margin-top:10px;display:flex;gap:8px}
+.modal-actions button{flex:1}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px}
+@media(min-width:600px){.modal{align-items:center}.modal-content{border-radius:14px;max-height:70vh}}
+@media(max-width:720px){.grid,.grid3{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}nav{display:grid;grid-template-columns:1fr 1fr}nav button{min-height:44px;font-size:11px}.audit-grid{grid-template-columns:1fr}.person-chip{font-size:13px;padding:7px 11px;min-height:38px;margin:3px}.schedule-cell{min-width:120px}.header-inner{flex-direction:column;align-items:stretch}.user-badge{align-self:flex-start}.schedule-title{font-size:16px}.schedule-meta{font-size:12px;gap:8px;flex-direction:column;align-items:center;gap:3px}.hall-header,.hall-row{grid-template-columns:24px 1fr 90px}}
+@media print{
+ body{background:#fff;line-height:1.15}
+ header,nav,footer,.no-print,.modal{display:none!important}
+ main{max-width:none;margin:0;padding:0}
+ .panel{box-shadow:none;border:0;padding:2px;margin:0}
+ .table-wrap{overflow:visible}
+ table{table-layout:fixed;width:100%}
+ th,td{font-size:12.75px;padding:3px 4.5px;line-height:1.15;overflow-wrap:anywhere}
+ h2{font-size:15px}h3{font-size:12px;margin:7px 0 3px}
+ .week-title{font-size:12px;padding:3px 7px;margin:8px 0 3px;break-after:avoid}
+ .schedule-header{border-bottom:2px solid #17365d;padding-bottom:3px;margin:0 0 6px;line-height:1.05}
+ .schedule-title{font-size:14px;font-weight:900;margin-bottom:2px}
+ .schedule-meta{font-size:11px;gap:12px;font-weight:800}
+ .schedule-table thead th,.schedule-table tbody th,.schedule-table tbody td{padding:3px 4.5px;line-height:1.15}
+ tr{break-inside:avoid}
+ body:not(.print-allow-all) .page{display:none!important}
+ body.print-settings #settingsPage,
+ body.print-exemptions #exemptionsPage,
+ body.print-schedule #schedulePage,
+ body.print-stats #statsPage,
+ body.print-days #daysPage,
+ body.print-comp #compPage,
+ body.print-cards #cardsPage,
+ body.print-archive #archivePage,
+ body.print-history #historyPage,
+ body.print-audit #auditPage{display:block!important}
+}
+@page{size:A4 landscape;margin:6mm}
+</style>
+</head>
+<body>
+
+<header>
+<div class="header-inner">
+  <div class="header-text">
+    <div class="header-uni">الجامعة التقنية الجنوبية</div>
+    <h1>نظام إدارة المراقبات الجامعية 3.2</h1>
+    <p>إعدادات، إعفاءات، مراقبات، إحصائيات، تعويضات، أرشيف، بطاقات، سجل، تدقيق</p>
+  </div>
+  <div class="user-badge" title="د. علي هادي — مسؤول النظام">
+    <div class="user-info">
+      <span class="user-name">د. علي هادي</span>
+      <span class="user-role">المشرف التقني</span>
+    </div>
+    <div class="user-avatar" aria-hidden="true">ع</div>
+  </div>
+</div>
+</header>
+
+<nav class="no-print">
+<button id="tab-settings" class="active" onclick="showPage('settings')">الإعدادات</button>
+<button id="tab-exemptions" onclick="showPage('exemptions')">الإعفاءات</button>
+<button id="tab-schedule" onclick="showPage('schedule')">المراقبات</button>
+<button id="tab-stats" onclick="showPage('stats')">الإحصائيات</button>
+<button id="tab-days" onclick="showPage('days')">كشف الأيام</button>
+<button id="tab-comp" onclick="showPage('comp')">التعويضات</button>
+<button id="tab-cards" onclick="showPage('cards')">البطاقات</button>
+<button id="tab-archive" onclick="showPage('archive')">الأرشيف</button>
+<button id="tab-history" onclick="showPage('history')">السجل التاريخي</button>
+<button id="tab-audit" onclick="showPage('audit')">سجل التغييرات</button>
+</nav>
+
+<main>
+
+<div id="settingsPage" class="page active">
+<section class="panel">
+<h2>1. بيانات الامتحانات</h2>
+<div class="grid3">
+<div><label>اسم الكلية</label><input id="college" placeholder="مثال: كلية العلوم"></div>
+<div><label>القسم</label><input id="dept" placeholder="اسم القسم"></div>
+<div><label>المرحلة</label><input id="stage" placeholder="مثال: الثالثة"></div>
+</div>
+<div class="grid" style="margin-top:8px">
+<div><label>عدد أسابيع الامتحانات</label><input id="weeks" type="number" min="1" max="8" step="1" value="1"><span class="hint">اختر 3 مثلاً.</span></div>
+<div><label>معاينة المدة</label><div id="durationPreview" class="note" style="margin-top:0"></div></div>
+</div>
+<div class="grid" style="margin-top:8px">
+<div><label>تاريخ بداية الامتحانات<span class="hint">ضروري لتفعيل العطل الرسمية وحساب تواريخ الأيام</span></label><input id="examStart" type="date"></div>
+<div><label>معاينة التواريخ</label><div id="datesPreview" class="note" style="margin-top:0"></div></div>
+</div>
+<h3>أيام الامتحان في كل أسبوع</h3>
+<div id="weeksDays"></div>
+</section>
+
+<section class="panel">
+<h2>2. إعداد القاعات</h2>
+
+<label>عدد القاعات</label>
+<input id="hallCount" type="number" min="1" max="20" step="1" value="4" style="max-width:140px">
+<span class="hint">أدخل عدد القاعات ثم املأ اسم/رقم القاعة وسعتها في الجدول أدناه.</span>
+
+<div class="divider"></div>
+
+<div class="hall-header">
+  <span>#</span>
+  <span>اسم / رقم القاعة</span>
+  <span>السعة</span>
+</div>
+<div id="hallsList"></div>
+
+<div class="divider"></div>
+
+<div class="mode-switch">
+<label class="mode-option"><input type="radio" name="mode" value="auto" checked>حساب آلي</label>
+<label class="mode-option"><input type="radio" name="mode" value="manual">تحديد يدوي</label>
+</div>
+<div id="autoMode">
+<div class="grid" style="margin-top:10px">
+<div><label>عدد الطلبة</label><input id="actualStudents" type="number" min="1" placeholder="مثال: 125"></div>
+<div><label>طالب لكل عضو</label><input id="ratio" type="number" min="1" value="10"></div>
+</div>
+<label class="toggle-row"><input type="checkbox" id="distributeActual">توزيع عدد الطلبة على القاعات حسب سعتها</label>
+</div>
+<div id="manualMode" hidden>
+<div id="manualHallsHint" class="note" style="margin:0 0 8px"></div>
+<label>العدد الإجمالي لكل قاعة شاملاً المشرف<span class="hint">مثال: 3,2,4,2 — عدد القيم يجب أن يطابق عدد القاعات</span></label>
+<input id="hallTotals" value="3,2,2,2">
+<label style="margin-top:8px">عدد الطلاب في كل قاعة<span class="hint">مثال: 33,25,17,25 — اتركه فارغاً إذا غير معروف</span></label>
+<input id="hallStudents" placeholder="33,25,17,25">
+<div id="hallStudentsWarning" class="status bad" hidden>حقل طلاب القاعات فارغ: عبء الطلاب لن يُحسب.</div>
+<label class="inline"><input type="checkbox" id="rebalanceHalls" checked>إعادة توزيع كادر القاعات حسب عدد الطلاب</label>
+</div>
+<div class="divider"></div>
+<label class="inline"><input type="checkbox" id="minHallStaff" checked>كل قاعة مشرف ومراقب كحد أدنى</label>
+<label class="inline"><input type="checkbox" id="smallHallMonitors" checked>قاعة أقل من<input type="number" id="smallHallLimit" value="15" min="2" style="width:64px">طالب: مراقبان دون مشرف</label>
+<div id="hallPreview" class="note"></div>
+<div id="actualCheck"></div>
+<div class="divider"></div>
+<label>عدد الاحتياط لكل يوم<span class="hint">0 = بلا احتياط</span></label>
+<input id="reserveCount" type="number" min="0" max="5" value="0" style="width:100px">
+</section>
+
+<section class="panel">
+<h2>3. المشرفون والمراقبون</h2>
+<div class="note" style="margin:0 0 8px">
+صيغة كل سطر: <b>الاسم فقط</b> — اكتب اسماً واحداً في كل سطر.
+</div>
+<div class="grid">
+<div><label>المشرفون</label><textarea id="supervisors" placeholder="محمد&#10;أحمد&#10;سارة"></textarea></div>
+<div><label>المراقبون</label><textarea id="teachers" placeholder="علي&#10;فاطمة&#10;حسن"></textarea></div>
+</div>
+<label class="inline"><input type="checkbox" id="allowSwap">السماح للمشرف المتاح بالعمل مراقباً</label>
+<label class="inline"><input type="checkbox" id="allowMonitorAsSupervisor">السماح للمراقب المتاح بالعمل مشرفاً</label>
+<div class="actions"><button class="secondary" onclick="showPage('exemptions')">إعفاءات امتحان المادة</button></div>
+</section>
+
+<section class="panel">
+<h2>4. قواعد التوزيع</h2>
+<div class="note" style="margin:0 0 8px">
+توزَّع المراقبات بالتساوي داخل كل مجموعة. يوم السبت يُحسب مراقبتين ويُعوَّض من يراقبه.
+</div>
+<div class="grid3">
+<div><label>الحد الأعلى للمشرف</label><input id="maxDaysSup" type="number" min="1" step="1"></div>
+<div><label>الحد الأعلى للمراقب</label><input id="maxDaysTeacher" type="number" min="1" step="1"></div>
+<div><label>الحد الأدنى للتكليف</label><input id="minDays" type="number" min="0" step="1" value="0"></div>
+</div>
+<div class="grid3" style="margin-top:8px">
+<div><label>أقصى أيام متتالية</label><input id="maxConsecutive" type="number" min="1" step="1"></div>
+<div><label>أقصى تكليفات في الأسبوع</label><input id="maxPerWeek" type="number" min="1" step="1"></div>
+<div><label>الرقم المرجعي للتوزيع</label><input id="seedValue" placeholder="فارغ = توزيع جديد"><span class="hint">اتركه فارغاً لتوزيع جديد، أو أدخل رقماً محفوظاً لإعادة نفس التوزيع.</span></div>
+</div>
+<div class="grid" style="margin-top:8px">
+<div><label>كسر التعادل</label><select id="seedMode"><option value="stable">ترتيب ثابت</option><option value="rotate">تدوير</option></select></div>
+<div><label>جزاء تكرار القاعة</label><input id="sameHallPenalty" type="number" min="0" max="100" value="10"></div>
+</div>
+<div class="actions">
+<button class="secondary" id="validateBtn">فحص المدخلات</button>
+<button class="green" id="generateBtn">إنشاء التوزيع</button>
+</div>
+<div id="progressWrap" hidden>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div><div class="progress-text" id="progressText">جاري الحساب...</div></div>
+<button class="danger small" id="cancelBtn">إلغاء</button>
+</div>
+<div id="settingsMessage"></div>
+</section>
+
+<section class="panel">
+<h2>5. العطل الرسمية</h2>
+<div class="note" style="margin:0 0 8px">البرنامج يمنع الجدولة في أيام العطل.</div>
+<div class="grid3">
+<input id="holidayDate" type="date">
+<input id="holidayName" placeholder="اسم العطلة">
+<button class="green small" id="addHolidayBtn">+ إضافة</button>
+</div>
+<div id="holidaysList"></div>
+</section>
+
+<section class="panel">
+<h2>6. النسخ الاحتياطي</h2>
+<div class="actions">
+<button class="secondary" id="backupBtn">تنزيل JSON</button>
+<button class="secondary" id="restoreBtn">استعادة JSON</button>
+<input type="file" id="restoreFile" accept=".json" hidden>
+<button class="danger" id="clearBtn">مسح البيانات</button>
+</div>
+<small class="muted" id="saveState">الحفظ المحلي مفعّل.</small>
+</section>
+</div>
+
+<div id="exemptionsPage" class="page">
+<section class="panel">
+<h2>إعفاءات امتحان المادة للمشرفين</h2>
+<div class="note" style="margin:0 0 8px">المشرف المعفي لا يُكلّف في يوم امتحان مادته.</div>
+<label>المشرف</label><select id="exemptionName"></select>
+<div id="exemptionWeekWrap"><label style="margin-top:8px">الأسبوع</label><select id="exemptionWeek"></select></div>
+<label style="margin-top:8px">يوم امتحان المادة</label>
+<div class="day-chips" id="exemptionDays">
+<button type="button" class="day-chip" data-day="السبت">السبت</button>
+<button type="button" class="day-chip" data-day="الأحد">الأحد</button>
+<button type="button" class="day-chip" data-day="الاثنين">الاثنين</button>
+<button type="button" class="day-chip" data-day="الثلاثاء">الثلاثاء</button>
+<button type="button" class="day-chip" data-day="الأربعاء">الأربعاء</button>
+<button type="button" class="day-chip" data-day="الخميس">الخميس</button>
+</div>
+<div class="actions"><button class="green" id="addExemptionBtn">+ إضافة إعفاء</button></div>
+<div id="exemptionMessage"></div>
+<h3>الإعفاءات المضافة</h3>
+<div id="exemptionsList"></div>
+<div class="actions no-print">
+<button class="secondary" onclick="showPage('settings')">الإعدادات</button>
+<button class="green" id="generateBtn2">إنشاء التوزيع</button>
+<button class="secondary" onclick="showPage('schedule')">جدول المراقبات</button>
+</div>
+</section>
+</div>
+
+<div id="schedulePage" class="page">
+<section class="panel">
+<div class="actions no-print" style="margin:0 0 8px">
+<button class="secondary" onclick="showPage('settings')">الإعدادات</button>
+<button class="secondary" onclick="showPage('exemptions')">الإعفاءات</button>
+<button onclick="printPage('schedule')">طباعة / PDF</button>
+<button class="secondary" onclick="showPage('stats')">الإحصائيات</button>
+<button class="secondary" onclick="showPage('days')">كشف الأيام</button>
+<button class="green" id="csvBtn">CSV</button>
+<button class="green" id="xlsxBtn">Excel</button>
+<button class="green" id="docxBtn">Word</button>
+</div>
+<div id="scheduleContent"><p class="muted">لم يُنشأ التوزيع بعد.</p></div>
+</section>
+</div>
+
+<div id="statsPage" class="page">
+<section class="panel">
+<div class="actions no-print" style="margin:0 0 8px">
+<button class="secondary" onclick="showPage('settings')">الإعدادات</button>
+<button class="secondary" onclick="showPage('schedule')">المراقبات</button>
+<button onclick="printPage('stats')">طباعة / PDF</button>
+</div>
+<div id="statsContent"><p class="muted">لم يُنشأ التوزيع بعد.</p></div>
+</section>
+</div>
+
+<div id="daysPage" class="page">
+<section class="panel">
+<div class="actions no-print" style="margin:0 0 8px">
+<button class="secondary" onclick="showPage('settings')">الإعدادات</button>
+<button class="secondary" onclick="showPage('schedule')">المراقبات</button>
+<button onclick="printPage('days')">طباعة / PDF</button>
+</div>
+<div id="daysContent"><p class="muted">لم يُنشأ التوزيع بعد.</p></div>
+</section>
+</div>
+
+<div id="compPage" class="page">
+<section class="panel">
+<div class="actions no-print" style="margin:0 0 8px">
+<button class="secondary" onclick="showPage('schedule')">المراقبات</button>
+<button onclick="printPage('comp')">طباعة / PDF</button>
+</div>
+<div id="compContent"><p class="muted">لم يُنشأ التوزيع بعد.</p></div>
+</section>
+</div>
+
+<div id="cardsPage" class="page">
+<section class="panel">
+<div class="actions no-print" style="margin:0 0 8px">
+<button class="secondary" onclick="showPage('schedule')">المراقبات</button>
+<button onclick="printPage('cards')">طباعة / PDF</button>
+</div>
+<div id="cardsContent"><p class="muted">لم يُنشأ التوزيع بعد.</p></div>
+</section>
+</div>
+
+<div id="archivePage" class="page">
+<section class="panel">
+<h2>الأرشيف — النسخ المحفوظة</h2>
+<div class="note">تُحفظ نسخ متعددة في المتصفح المحلي.</div>
+<div class="actions no-print">
+<button class="green" id="saveVersionBtn">حفظ التوزيع الحالي كنسخة</button>
+<button class="secondary" id="compareBtn">مقارنة نسختين</button>
+</div>
+<div id="archiveList"><p class="muted">لا توجد نسخ محفوظة.</p></div>
+<div id="compareContent"></div>
+</section>
+</div>
+
+<div id="historyPage" class="page">
+<section class="panel">
+<div class="actions no-print" style="margin:0 0 8px">
+<button onclick="printPage('history')">طباعة / PDF</button>
+</div>
+<div id="historyContent"><p class="muted">لا يوجد سجل تاريخي بعد.</p></div>
+</section>
+</div>
+
+<div id="auditPage" class="page">
+<section class="panel">
+<div class="actions no-print" style="margin:0 0 8px">
+<button onclick="printPage('audit')">طباعة / PDF</button>
+<button class="danger" id="clearAuditBtn">مسح السجل</button>
+</div>
+<div id="auditContent"><p class="muted">لا توجد سجلات بعد.</p></div>
+</section>
+</div>
+
+<footer>Designed &amp; Developed by DrALI_HADI © 2026 — v3.2</footer>
+</main>
+
+<div id="editModal" class="modal" hidden>
+<div class="modal-content">
+<div class="modal-header">
+<h3 id="editTitle">تعديل</h3>
+<button class="modal-close" id="modalCloseBtn" aria-label="إغلاق">×</button>
+</div>
+<input id="editSearch" placeholder="ابحث عن اسم..." style="margin-bottom:8px">
+<div id="editList" class="edit-list"></div>
+<div class="modal-actions">
+<button class="secondary" id="cancelEditBtn">إلغاء</button>
+</div>
+</div>
+</div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const STORE='univ_duty_manager_v31';
+const ARCHIVE_KEY='univ_duty_archive_v31';
+const HISTORY_KEY='univ_duty_history_v31';
+const AUDIT_KEY='univ_duty_audit_v31';
+const RESULT_KEY='univ_duty_result_v31';
+const DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+const WEEK_NAMES=['الأسبوع الأول','الأسبوع الثاني','الأسبوع الثالث','الأسبوع الرابع','الأسبوع الخامس','الأسبوع السادس','الأسبوع السابع','الأسبوع الثامن'];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+let lastResult=null;
+let exemptions=[];
+let holidays=[];
+let compRecords={};
+let selectedExemptionDay='';
+let cancelRequested=false;
+let currentEditTarget=null;
+let isGenerating=false;
+
+function showPage(name){
+ ['settings','exemptions','schedule','stats','days','comp','cards','archive','history','audit'].forEach(p=>{
+  const pg=$(p+'Page');if(pg)pg.classList.toggle('active',p===name);
+  const tb=$('tab-'+p);if(tb)tb.classList.toggle('active',p===name);
+ });
+ if(name==='audit')renderAuditLog();
+ if(name==='history')renderHistory();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function printPage(name){
+ const classes=['print-schedule','print-stats','print-days','print-comp','print-cards','print-history','print-audit','print-settings','print-exemptions','print-archive'];
+ document.body.classList.remove(...classes);
+ document.body.classList.add('print-'+name);
+ window.print();
+ setTimeout(()=>document.body.classList.remove(...classes),800);
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function normalizeNumbers(s){return String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));}
+function parseNumbers(text){
+ const vals=normalizeNumbers(text).replace(/[،؛;]/g,',').split(',').map(s=>s.trim()).filter(Boolean);
+ if(!vals.length)throw Error('أدخل قيمة واحدة على الأقل.');
+ return vals.map(v=>{if(!/^\d+$/.test(v)||Number(v)<1)throw Error('قيمة غير صحيحة: '+v);return Number(v);});
+}
+function parseDays(s){return s?s.replace(/[،؛;]/g,',').split(',').map(x=>x.trim()).filter(Boolean):[];}
+function parsePeople(text,role){
+ const people=[],seen=new Set(),dup=[];
+ text.split(/\r?\n/).forEach(line=>{
+  if(!line.trim())return;
+  const p=line.split('|').map(x=>x.trim());
+  const name=p[0];if(!name)return;
+  const key=name.replace(/\s+/g,' ').toLocaleLowerCase('ar');
+  if(seen.has(key)){dup.push(name);return;}
+  seen.add(key);
+  const dept=p[1]||'';
+  const off=[...new Set(parseDays(p[2]||''))];
+  const exam=[...new Set(parseDays(p[3]||''))];
+  const invalid=[...off,...exam].filter(d=>!DAYS.includes(d));
+  if(invalid.length)throw Error('يوم غير معروف عند «'+name+'»: '+invalid.join('، '));
+  people.push({id:role+'_'+people.length,name,role,dept,off,exam,exemptions:[],
+   head:0,supSwap:0,monitor:0,swap:0,reserve:0,
+   days:0,weightedDays:0,studentLoad:0,assignments:[],
+   saturdayWork:0,compDays:[],hallCounts:{}});
+ });
+ if(dup.length)throw Error('أسماء مكررة: '+dup.join('، '));
+ return people;
+}
+function supervisorNames(){return $('supervisors').value.split(/\r?\n/).map(line=>line.split('|')[0].trim()).filter(Boolean);}
+function isExempt(p,day){
+ if(p.off.includes(day.weekday))return true;
+ if(p.exam.includes(day.weekday))return true;
+ if(holidays.some(h=>h.date===day.date))return true;
+ if((p.compDays||[]).some(c=>c.weekday===day.weekday&&c.week===day.week))return true;
+ return (p.exemptions||[]).some(e=>e.day===day.weekday&&(!e.week||e.week===day.week));
+}
+function examText(p){
+ const parts=[...p.exam];
+ (p.exemptions||[]).forEach(e=>parts.push(e.day+(e.week?' ('+WEEK_NAMES[e.week-1]+')':'')));
+ return parts.join('، ')||'—';
+}
+function logAudit(action,detail){
+ try{
+  const arr=JSON.parse(localStorage.getItem(AUDIT_KEY)||'[]');
+  arr.push({time:new Date().toISOString(),action,detail});
+  localStorage.setItem(AUDIT_KEY,JSON.stringify(arr.slice(-500)));
+ }catch(e){}
+}
+
+/* ===================== قائمة القاعات ===================== */
+function renderHallsList(savedNames, savedCaps){
+ const count=Math.max(1,Math.min(20,Number($('hallCount').value)||1));
+ savedNames=Array.isArray(savedNames)?savedNames:[];
+ savedCaps=Array.isArray(savedCaps)?savedCaps:[];
+ let html='';
+ for(let i=0;i<count;i++){
+  const name=(savedNames[i]??'')+'';
+  const cap=(savedCaps[i]??'')+'';
+  html+='<div class="hall-row" data-index="'+i+'">'+
+   '<span class="hall-idx">'+(i+1)+'</span>'+
+   '<input class="hall-name" placeholder="اسم/رقم القاعة" value="'+esc(name)+'">'+
+   '<input class="hall-cap" type="number" min="1" placeholder="السعة" value="'+esc(cap)+'">'+
+   '</div>';
+ }
+ $('hallsList').innerHTML=html;
+}
+function getHallDataRaw(){
+ const rows=document.querySelectorAll('#hallsList .hall-row');
+ const names=[],caps=[];
+ rows.forEach(row=>{
+  names.push((row.querySelector('.hall-name')?.value||'').trim());
+  caps.push((row.querySelector('.hall-cap')?.value||'').trim());
+ });
+ return {names,caps};
+}
+function getHallData(){
+ const rows=document.querySelectorAll('#hallsList .hall-row');
+ const names=[],caps=[];
+ const seen=new Set();
+ rows.forEach((row,i)=>{
+  const nameVal=(row.querySelector('.hall-name')?.value||'').trim();
+  const name=nameVal||('قاعة '+(i+1));
+  if(seen.has(name))throw Error('اسم القاعة مكرر: '+name);
+  seen.add(name);
+  const capStr=(row.querySelector('.hall-cap')?.value||'').trim();
+  const capNum=capStr?Number(normalizeNumbers(capStr)):0;
+  if(!Number.isInteger(capNum)||capNum<1)
+   throw Error('سعة القاعة '+(i+1)+' غير صحيحة. أدخل رقماً موجباً.');
+  names.push(name);
+  caps.push(capNum);
+ });
+ if(!rows.length)throw Error('أدخل قاعة واحدة على الأقل.');
+ return {names,caps,count:rows.length};
+}
+
+/* ===================== EXEMPTIONS ===================== */
+function renderExemptions(){
+ const names=new Set(supervisorNames());
+ $('exemptionsList').innerHTML=exemptions.length
+  ?exemptions.map((e,i)=>'<div class="exemption-item"><span>'+esc(e.name)+' — '+esc(e.day)+
+    (e.week?' ('+WEEK_NAMES[e.week-1]+')':'')+
+    (names.has(e.name)?'':' <b style="color:#b42318">الاسم غير موجود</b>')+
+    '</span><button type="button" data-del-exemption="'+i+'">حذف</button></div>').join('')
+  :'<p class="muted">لا توجد إعفاءات مضافة.</p>';
+}
+function refreshExemptionUI(){
+ const names=supervisorNames();
+ const currentName=$('exemptionName').value;
+ $('exemptionName').innerHTML=names.length
+  ?names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('')
+  :'<option value="">أدخل أسماء المشرفين أولاً</option>';
+ if(names.includes(currentName))$('exemptionName').value=currentName;
+ const weeks=Math.min(8,Math.max(1,Number($('weeks').value)||1));
+ const currentWeek=$('exemptionWeek').value;
+ $('exemptionWeekWrap').hidden=weeks===1;
+ $('exemptionWeek').innerHTML='<option value="">كل الأسابيع</option>'+
+  Array.from({length:weeks},(_,i)=>'<option value="'+(i+1)+'">'+WEEK_NAMES[i]+'</option>').join('');
+ $('exemptionWeek').value=[...$('exemptionWeek').options].some(o=>o.value===currentWeek)?currentWeek:'';
+ renderExemptions();
+}
+
+function renderHolidays(){
+ $('holidaysList').innerHTML=holidays.length
+  ?holidays.map((h,i)=>'<div class="holiday-item"><span>'+esc(h.date)+' — '+esc(h.name||'عطلة')+
+    '</span><button type="button" data-del-holiday="'+i+'">حذف</button></div>').join('')
+  :'<p class="muted">لا توجد عطل مضافة.</p>';
+}
+
+function defaultWeekDays(){return ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];}
+function getSelectedWeekDays(){
+ const result=[];
+ document.querySelectorAll('.week-days').forEach(box=>{
+  const days=[...box.querySelectorAll('input:checked')].map(x=>x.value);
+  result.push(DAYS.filter(d=>days.includes(d)));
+ });
+ return result;
+}
+function renderWeekDaySelectors(savedWeekDays){
+ const weeks=Math.min(8,Math.max(1,Number($('weeks').value)||1));
+ const previous=Array.isArray(savedWeekDays)&&savedWeekDays.length?savedWeekDays:getSelectedWeekDays();
+ let html='';
+ for(let w=0;w<weeks;w++){
+  const selected=previous[w]||previous[previous.length-1]||defaultWeekDays();
+  html+='<div class="week-days" data-week="'+(w+1)+'"><h4>'+WEEK_NAMES[w]+'</h4><div class="days">';
+  DAYS.forEach(day=>{
+   html+='<label class="day"><input type="checkbox" value="'+day+'"'+(selected.includes(day)?' checked':'')+'>'+day+'</label>';
+  });
+  html+='</div></div>';
+ }
+ $('weeksDays').innerHTML=html;
+}
+const DAY_JS={'السبت':6,'الأحد':0,'الاثنين':1,'الثلاثاء':2,'الأربعاء':3,'الخميس':4,'الجمعة':5};
+function isoDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function buildExamDays(){
+ const weeks=Number($('weeks').value);
+ if(!Number.isInteger(weeks)||weeks<1||weeks>8)throw Error('عدد الأسابيع بين 1 و8.');
+ const weekDays=getSelectedWeekDays();
+ if(weekDays.length!==weeks)throw Error('غيّر عدد الأسابيع ثم حاول.');
+ const startRaw=($('examStart')&&$('examStart').value)||'';
+ let cursor=startRaw?new Date(startRaw+'T00:00:00'):null;
+ if(cursor&&isNaN(cursor.getTime()))throw Error('تاريخ بداية الامتحانات غير صحيح.');
+ const result=[];let skipped=0;
+ weekDays.forEach((days,index)=>{
+  if(!days.length)throw Error('اختر يوم امتحان في '+WEEK_NAMES[index]+'.');
+  days.forEach(day=>{
+   let date=null;
+   if(cursor){
+    const target=DAY_JS[day];
+    const d=new Date(cursor);
+    let guard=0;
+    while(d.getDay()!==target&&guard<8){d.setDate(d.getDate()+1);guard++;}
+    date=isoDate(d);
+    cursor=new Date(d);
+    cursor.setDate(cursor.getDate()+1);
+    if(holidays.some(h=>h.date===date)){skipped++;return;}
+   }
+   result.push({week:index+1,weekday:day,date,label:weeks===1?day:day+' - '+WEEK_NAMES[index]});
+  });
+ });
+ if(!result.length)throw Error('كل أيام الامتحان تقع في عطل رسمية.');
+ if(skipped)result.skipped=skipped;
+ return result;
+}
+
+function getHalls(){
+ const mode=document.querySelector('input[name="mode"]:checked').value;
+ const {names:hallNames,caps:capacities}=getHallData();
+ let totals,students=null;
+ if(mode==='auto'){
+  if($('distributeActual').checked){
+   const actual=Number(normalizeNumbers($('actualStudents').value));
+   if(!Number.isInteger(actual)||actual<1)throw Error('أدخل عدد الطلبة أولاً.');
+   const capSum=capacities.reduce((a,b)=>a+b,0);
+   if(actual>capSum)throw Error('عدد الطلبة '+actual+' أكبر من سعة القاعات '+capSum+'.');
+   const quotas=capacities.map(c=>actual*c/capSum);
+   students=quotas.map(q=>Math.floor(q));
+   let left=actual-students.reduce((a,b)=>a+b,0);
+   quotas.map((q,i)=>({i,frac:q-Math.floor(q)})).sort((a,b)=>b.frac-a.frac||a.i-b.i)
+    .forEach(o=>{if(left>0){students[o.i]++;left--;}});
+   if(students.some(n=>n<1))throw Error('عدد الطلبة صغير.');
+  }else students=capacities;
+  const ratio=Number(normalizeNumbers($('ratio').value));
+  if(!Number.isInteger(ratio)||ratio<1)throw Error('النسبة غير صحيحة.');
+  totals=students.map(n=>Math.max(1,Math.ceil(n/ratio)));
+ }else{
+  totals=parseNumbers($('hallTotals').value);
+  if(totals.length!==capacities.length)
+   throw Error('عدد قيم الكادر ('+totals.length+') لا يطابق عدد القاعات ('+capacities.length+').');
+  const raw=$('hallStudents').value.trim();
+  if(raw){
+   students=parseNumbers(raw);
+   if(students.length!==totals.length)
+    throw Error('عدد قيم الطلاب ('+students.length+') لا يطابق عدد القاعات ('+totals.length+').');
+  }
+  if(students){
+   for(let i=0;i<students.length;i++)
+    if(students[i]>capacities[i])
+     throw Error('القاعة «'+hallNames[i]+'»: الطلاب ('+students[i]+') أكبر من السعة ('+capacities[i]+').');
+  }
+ }
+ const originalTotals=totals.slice();
+ const limit=Math.max(2,Number($('smallHallLimit').value)||15);
+ const small=totals.map((t,i)=>$('smallHallMonitors').checked&&students&&students[i]<limit);
+ totals=totals.map((t,i)=>small[i]?2:($('minHallStaff').checked?Math.max(2,t):t));
+ if(mode==='manual'&&students&&$('rebalanceHalls').checked){
+  const idx=totals.map((t,i)=>i).filter(i=>!small[i]);
+  if(idx.length){
+   const totalMonitors=idx.reduce((n,i)=>n+totals[i]-1,0);
+   const minMonitors=totalMonitors>=idx.length?1:0;
+   const remaining=totalMonitors-minMonitors*idx.length;
+   const sumStudents=idx.reduce((n,i)=>n+students[i],0);
+   const quotas=idx.map(i=>remaining*students[i]/sumStudents);
+   const alloc=quotas.map(q=>minMonitors+Math.floor(q));
+   let left=totalMonitors-alloc.reduce((a,b)=>a+b,0);
+   quotas.map((q,k)=>({k,frac:q-Math.floor(q)})).sort((a,b)=>b.frac-a.frac||a.k-b.k)
+    .forEach(o=>{if(left>0){alloc[o.k]++;left--;}});
+   idx.forEach((hallIndex,k)=>totals[hallIndex]=alloc[k]+1);
+  }
+ }
+ return totals.map((total,i)=>({
+  hall:i+1,name:hallNames[i],
+  total,monitors:small[i]?2:total-1,noSupervisor:small[i],
+  originalTotal:originalTotals[i],students:students?students[i]:null
+ }));
+}
+function refreshPreview(){
+ const manualMode=document.querySelector('input[name="mode"]:checked').value==='manual';
+ $('hallStudentsWarning').hidden=!(manualMode&&!$('hallStudents').value.trim());
+ try{
+  $('hallPreview').innerHTML=getHalls().map(h=>
+   '<b>'+esc(h.name)+'</b>: '+(h.students!==null?h.students+' طالب — ':'')+
+   '<b>'+h.total+'</b> '+(h.noSupervisor?'(مراقبان دون مشرف)':'(مشرف + '+h.monitors+' مراقب)')+
+   (h.originalTotal!==h.total?' <span style="color:#b42318;font-weight:700">عُدّل من '+h.originalTotal+'</span>':'')
+  ).join('<br>');
+ }catch(e){$('hallPreview').textContent=e.message;}
+ try{
+  const mode=document.querySelector('input[name="mode"]:checked').value;
+  if(mode==='auto'&&$('distributeActual').checked){
+   const actual=Number(normalizeNumbers($('actualStudents').value));
+   const sum=getHalls().reduce((n,h)=>n+(h.students||0),0);
+   $('actualCheck').innerHTML=actual
+    ?(actual===sum?'<div class="status ok">عدد الطلبة مطابق.</div>'
+      :'<div class="status bad">الفرق '+Math.abs(actual-sum)+' طالب.</div>')
+    :'';
+  }else{
+   $('actualCheck').innerHTML='';
+  }
+ }catch(e){$('actualCheck').innerHTML='';}
+ try{
+  const {names}=getHallData();
+  $('manualHallsHint').innerHTML='<b>القاعات (بالترتيب):</b> '+names.map((n,i)=>'<b>'+(i+1)+'.</b> '+esc(n)).join(' | ');
+ }catch(e){$('manualHallsHint').textContent='';}
+ try{
+  const days=buildExamDays();
+  const details=getSelectedWeekDays().map((d,i)=>WEEK_NAMES[i]+': '+d.length+' أيام').join('، ');
+  $('durationPreview').innerHTML='<b>'+days.length+'</b> يوم امتحان'+(days.skipped?' (استُبعد '+days.skipped+' لعطلة رسمية)':'')+'<br>'+details;
+  const dated=days.filter(d=>d.date);
+  if($('datesPreview'))$('datesPreview').innerHTML=dated.length?('من <b>'+dated[0].date+'</b> إلى <b>'+dated[dated.length-1].date+'</b>'):'أدخل تاريخ البداية لعرض التواريخ.';
+ }catch(e){$('durationPreview').textContent=e.message;}
+}
+
+function collect(){
+ const examDays=buildExamDays(),halls=getHalls();
+ const supervisors=parsePeople($('supervisors').value,'sup');
+ const teachers=parsePeople($('teachers').value,'teacher');
+ supervisors.forEach(p=>p.exemptions=exemptions.filter(e=>e.name===p.name));
+ [...supervisors,...teachers].forEach(p=>{
+  const rec=compRecords[p.name];
+  if(Array.isArray(rec)&&rec.length)p.compDays=rec.map(c=>({weekday:c.weekday,week:c.week}));
+ });
+ if(!supervisors.length&&!$('allowMonitorAsSupervisor').checked)
+  throw Error('أدخل مشرفاً واحداً على الأقل.');
+ if(!teachers.length&&!supervisors.length)throw Error('أدخل أسماء الكادر.');
+ const supNames=new Set(supervisors.map(p=>p.name.toLocaleLowerCase('ar')));
+ const overlap=teachers.filter(p=>supNames.has(p.name.toLocaleLowerCase('ar')));
+ if(overlap.length)throw Error('الاسم في القائمتين: '+overlap.map(p=>p.name).join('، '));
+
+ const maxRawSup=$('maxDaysSup').value.trim();
+ const maxRawTeacher=$('maxDaysTeacher').value.trim();
+ const maxDaysSup=maxRawSup?Number(normalizeNumbers(maxRawSup)):Infinity;
+ const maxDaysTeacher=maxRawTeacher?Number(normalizeNumbers(maxRawTeacher)):Infinity;
+ if(maxRawSup&&(!Number.isInteger(maxDaysSup)||maxDaysSup<1))throw Error('الحد الأعلى للمشرف غير صحيح.');
+ if(maxRawTeacher&&(!Number.isInteger(maxDaysTeacher)||maxDaysTeacher<1))throw Error('الحد الأعلى للمراقب غير صحيح.');
+
+ const minRaw=$('minDays').value.trim();
+ const minDays=minRaw?Number(normalizeNumbers(minRaw)):0;
+ const consecRaw=$('maxConsecutive').value.trim();
+ const maxConsecutive=consecRaw?Number(normalizeNumbers(consecRaw)):Infinity;
+ const perWeekRaw=$('maxPerWeek').value.trim();
+ const maxPerWeek=perWeekRaw?Number(normalizeNumbers(perWeekRaw)):Infinity;
+ const reserveRaw=$('reserveCount').value.trim();
+ const reserveCount=reserveRaw?Number(normalizeNumbers(reserveRaw)):0;
+ const seedRaw=$('seedValue').value.trim();
+ const seed=seedRaw?Number(normalizeNumbers(seedRaw)):null;
+ const sameHallPenalty=Number(normalizeNumbers($('sameHallPenalty').value))||0;
+
+ return{
+  college:$('college').value.trim(),
+  dept:$('dept').value.trim(),
+  stage:$('stage').value.trim(),
+  weeks:Number($('weeks').value),
+  weekDays:getSelectedWeekDays(),examDays,halls,supervisors,teachers,
+  maxDaysSup,maxDaysTeacher,minDays,maxConsecutive,maxPerWeek,
+  reserveCount,seed,sameHallPenalty,examStart:($('examStart')&&$('examStart').value)||'',
+  allowSwap:$('allowSwap').checked,
+  allowMonitorAsSupervisor:$('allowMonitorAsSupervisor').checked,
+  holidays:holidays.slice()
+ };
+}
+
+function assign(p,examDay,role,slot){
+ p.days++;
+ if(role==='head')p.head++;
+ else if(role==='supSwap')p.supSwap++;
+ else if(role==='monitor')p.monitor++;
+ else if(role==='swap')p.swap++;
+ else if(role==='reserve')p.reserve++;
+ p.weightedDays+=slot.weight;
+ p.studentLoad+=slot.load;
+ if(slot.weight===2)p.saturdayWork++;
+ if(slot.hallIndex>=0)p.hallCounts[slot.hallIndex+1]=(p.hallCounts[slot.hallIndex+1]||0)+1;
+ p.assignments.push({
+  day:examDay.label,weekday:examDay.weekday,week:examDay.week,
+  role,weight:slot.weight,hall:slot.hallIndex+1,
+  students:slot.students,load:slot.load,slotKey:slot.key
+ });
+}
+
+function updateProgress(pct,text){
+ $('progressWrap').hidden=false;
+ $('progressFill').style.width=pct+'%';
+ $('progressText').textContent=text+' ('+pct+'%)';
+}
+function hideProgress(){$('progressWrap').hidden=true;$('progressFill').style.width='0%';}
+
+async function solveAssignments(cfg,slots){
+ const people=[...cfg.supervisors,...cfg.teachers];
+ const D=cfg.examDays.length,P=people.length,S=slots.length;
+ const SRC=0,SNK=1,pNode=i=>2+i;
+ const pdNode=(i,d)=>2+P+i*D+d;
+ const sNode=s=>2+P+P*D+s;
+ const N=2+P+P*D+S;
+ const graph=Array.from({length:N},()=>[]);
+ const assignmentEdges=[];
+ const rotate=$('seedMode').value==='rotate';
+ const tie=people.map((p,i)=>rotate?Math.floor(Math.random()*500):i);
+
+ function addEdge(u,v,cap,cost,meta){
+  const fwd={to:v,rev:graph[v].length,cap,cost,...(meta||{})};
+  const rev={to:u,rev:graph[u].length,cap:0,cost:-cost};
+  graph[u].push(fwd);graph[v].push(rev);
+  if(meta)assignmentEdges.push(fwd);
+ }
+ people.forEach((p,i)=>{
+  const cap=Math.min(p.role==='sup'?cfg.maxDaysSup:cfg.maxDaysTeacher,D);
+  for(let k=1;k<=cap;k++)addEdge(SRC,pNode(i),1,1000*(2*k-1)+tie[i]);
+  cfg.examDays.forEach((day,d)=>{
+   if(p.off.includes(day.weekday)||isExempt(p,day))return;
+   addEdge(pNode(i),pdNode(i,d),1,0);
+  });
+ });
+ slots.forEach((slot,s)=>{
+  addEdge(sNode(s),SNK,1,-1000000);
+  people.forEach((p,i)=>{
+   const native=(slot.kind==='head'&&p.role==='sup')||(slot.kind==='monitor'&&p.role==='teacher')||(slot.kind==='reserve'&&p.role==='teacher');
+   const swap=(slot.kind==='monitor'&&p.role==='sup'&&cfg.allowSwap&&!slot.restrictTeacher)||
+    (slot.kind==='head'&&p.role==='teacher'&&cfg.allowMonitorAsSupervisor);
+   if(!native&&!swap)return;
+   const day=cfg.examDays[slot.dayIndex];
+   if(p.off.includes(day.weekday)||isExempt(p,day))return;
+   addEdge(pdNode(i,slot.dayIndex),sNode(s),1,swap?100000:0,{personIndex:i,slotIndex:s,swap});
+  });
+ });
+
+ let iterations=0;
+ while(true){
+  if(cancelRequested)throw Error('أُلغي التوزيع');
+  iterations++;
+  const dist=Array(N).fill(Infinity);
+  const prevNode=Array(N).fill(-1),prevEdge=Array(N).fill(-1);
+  const inQueue=Array(N).fill(false);
+  dist[SRC]=0;
+  const queue=[SRC];inQueue[SRC]=true;
+  while(queue.length){
+   const u=queue.shift();inQueue[u]=false;
+   graph[u].forEach((e,ei)=>{
+    if(e.cap>0&&dist[u]+e.cost<dist[e.to]){
+     dist[e.to]=dist[u]+e.cost;prevNode[e.to]=u;prevEdge[e.to]=ei;
+     if(!inQueue[e.to]){queue.push(e.to);inQueue[e.to]=true;}
+    }
+   });
+  }
+  if(dist[SNK]===Infinity||dist[SNK]>=0)break;
+  for(let v=SNK;v!==SRC;v=prevNode[v]){
+   const e=graph[prevNode[v]][prevEdge[v]];
+   e.cap--;graph[v][e.rev].cap++;
+  }
+  if(iterations%10===0){
+   updateProgress(20+Math.min(35,iterations*0.5),'تدفق التكليفات...');
+   await sleep(0);
+  }
+ }
+ return assignmentEdges.filter(e=>e.cap===0).map(e=>({person:people[e.personIndex],slot:slots[e.slotIndex],swap:e.swap}));
+}
+
+async function balanceFairness(cfg,chosen,seedVal){
+ const people=[...cfg.supervisors,...cfg.teachers];
+ const P=people.length,D=cfg.examDays.length;
+ const indexOf=new Map(people.map((p,i)=>[p,i]));
+ const canTake=(p,slot)=>{
+  const day=cfg.examDays[slot.dayIndex];
+  if(p.off.includes(day.weekday)||isExempt(p,day))return false;
+  if(slot.restrictTeacher)return p.role==='teacher';
+  if(slot.kind==='head')return p.role==='sup'||cfg.allowMonitorAsSupervisor;
+  if(slot.kind==='reserve')return p.role==='teacher'||cfg.allowSwap;
+  return p.role==='teacher'||cfg.allowSwap;
+ };
+ const isSwap=(p,slot)=>(slot.kind==='head'&&p.role==='teacher')||(slot.kind==='monitor'&&p.role==='sup')||(slot.kind==='reserve'&&p.role==='sup');
+ const sat=slot=>slot.weight===2?1:0;
+ const roleMax=p=>p.role==='sup'?cfg.maxDaysSup:cfg.maxDaysTeacher;
+
+ const owner=chosen.map(a=>indexOf.get(a.person));
+ const can=people.map(p=>chosen.map(a=>canTake(p,a.slot)));
+ const busy=people.map(()=>Array(D).fill(false));
+ const maxConsec=Number.isFinite(cfg.maxConsecutive)?cfg.maxConsecutive:Infinity;
+ const maxWeek=Number.isFinite(cfg.maxPerWeek)?cfg.maxPerWeek:Infinity;
+ const hasCons=Number.isFinite(maxConsecutive)||Number.isFinite(maxPerWeek);
+ const PEN=1000000;
+ const violOf=arr=>{
+  let v=0;const byWeek={};
+  for(let d=0;d<D;d++)if(arr[d]){const w=cfg.examDays[d].week;(byWeek[w]=byWeek[w]||[]).push(d);}
+  Object.keys(byWeek).forEach(w=>{
+   const a2=byWeek[w];a2.sort((m,n)=>m-n);
+   if(a2.length>maxWeek)v+=a2.length-maxWeek;
+   let run=1;
+   for(let i=1;i<a2.length;i++){
+    if(a2[i]===a2[i-1]+1)run++;else run=1;
+    if(run>maxConsec)v++;
+   }
+  });
+  return v;
+ };
+ const W=Array(P).fill(0),S=Array(P).fill(0),C=Array(P).fill(0),T=Array(P).fill(0);
+ const HC=people.map(()=>new Map());
+ chosen.forEach((a,i)=>{
+  const p=owner[i];
+  busy[p][a.slot.dayIndex]=true;
+  W[p]+=a.slot.weight;S[p]+=a.slot.load;C[p]++;T[p]+=sat(a.slot);
+  const hc=HC[p];hc.set(a.slot.hallIndex,(hc.get(a.slot.hallIndex)||0)+1);
+ });
+ const hallPen=cfg.sameHallPenalty||0;
+ const hallPenaltyOf=p=>{let t=0;HC[p].forEach(c=>{if(c>1)t+=c*c-c;});return t*hallPen*0.05;};
+ const score=()=>{
+  let t=0;
+  for(let p=0;p<P;p++){
+   t+=10000*W[p]*W[p]+100*W[p]*T[p]+0.1*S[p]*S[p]+0.01*C[p]*C[p];
+   t+=hallPenaltyOf(p);
+  }
+  return t;
+ };
+ let seed=seedVal!==null&&seedVal!==undefined?seedVal:
+  ($('seedMode').value==='rotate'?Date.now()%2147483647:123456789);
+ const usedSeed=seed;
+ $('seedValue').placeholder='الرقم المرجعي: '+usedSeed;
+ const rnd=()=>{
+  seed|=0;seed=seed+0x6D2B79F5|0;
+  let t=Math.imul(seed^seed>>>15,1|seed);
+  t=t+Math.imul(t^t>>>7,61|t)^t;
+  return((t^t>>>14)>>>0)/4294967296;
+ };
+ let current=score(),bestScore=current,bestOwner=owner.slice();
+ const iterations=120000;
+
+ for(let iter=0;iter<iterations;iter++){
+  if(cancelRequested)throw Error('أُلغي التوزيع');
+  if(iter%5000===0){
+   updateProgress(60+Math.round(iter/iterations*30),'تحسين العدالة...');
+   await sleep(0);
+  }
+  const temp=8000*Math.pow(0.0001,iter/iterations);
+  const i=Math.floor(rnd()*chosen.length);
+  const x=chosen[i],A=owner[i];
+  if(rnd()<0.5){
+   const B=Math.floor(rnd()*P);
+   if(B===A)continue;
+   const sameRole=people[B].role===people[A].role;
+   const canSwapRoles=(people[A].role==='sup'&&people[B].role==='teacher'&&cfg.allowSwap)||
+    (people[A].role==='teacher'&&people[B].role==='sup'&&cfg.allowMonitorAsSupervisor);
+   if(!sameRole&&!canSwapRoles)continue;
+   if(C[B]>=roleMax(people[B]))continue;
+   if(!can[B][i]||busy[B][x.slot.dayIndex])continue;
+   const oldHP=hallPenaltyOf(B);
+   HC[B].set(x.slot.hallIndex,(HC[B].get(x.slot.hallIndex)||0)+1);
+   const newHP=hallPenaltyOf(B);
+   HC[B].set(x.slot.hallIndex,(HC[B].get(x.slot.hallIndex)||1)-1);
+   if(HC[B].get(x.slot.hallIndex)<=0)HC[B].delete(x.slot.hallIndex);
+   let vPen=0;
+   if(hasCons){
+    const vOld=violOf(busy[A])+violOf(busy[B]);
+    busy[A][x.slot.dayIndex]=false;busy[B][x.slot.dayIndex]=true;
+    vPen=PEN*(violOf(busy[A])+violOf(busy[B])-vOld);
+    busy[A][x.slot.dayIndex]=true;busy[B][x.slot.dayIndex]=false;
+   }
+   const d=delta(A,B,W[A]-x.slot.weight,W[B]+x.slot.weight,
+    S[A]-x.slot.load,S[B]+x.slot.load,
+    T[A]-sat(x.slot),T[B]+sat(x.slot),C[A]-1,C[B]+1)+(newHP-oldHP)+vPen;
+   if(d>0&&rnd()>=Math.exp(-d/temp))continue;
+   busy[A][x.slot.dayIndex]=false;busy[B][x.slot.dayIndex]=true;
+   W[A]-=x.slot.weight;W[B]+=x.slot.weight;
+   S[A]-=x.slot.load;S[B]+=x.slot.load;
+   T[A]-=sat(x.slot);T[B]+=sat(x.slot);
+   C[A]--;C[B]++;
+   HC[A].set(x.slot.hallIndex,(HC[A].get(x.slot.hallIndex)||1)-1);
+   if(HC[A].get(x.slot.hallIndex)<=0)HC[A].delete(x.slot.hallIndex);
+   HC[B].set(x.slot.hallIndex,(HC[B].get(x.slot.hallIndex)||0)+1);
+   owner[i]=B;current+=d;
+  }else{
+   const j=Math.floor(rnd()*chosen.length);
+   if(j===i)continue;
+   const y=chosen[j],B=owner[j];
+   if(B===A)continue;
+   const sameRole=people[B].role===people[A].role;
+   const canSwapRoles=(people[A].role==='sup'&&people[B].role==='teacher'&&cfg.allowSwap)||
+    (people[A].role==='teacher'&&people[B].role==='sup'&&cfg.allowMonitorAsSupervisor);
+   if(!sameRole&&!canSwapRoles)continue;
+   if(!can[A][j]||!can[B][i])continue;
+   if(x.slot.dayIndex!==y.slot.dayIndex&&(busy[A][y.slot.dayIndex]||busy[B][x.slot.dayIndex]))continue;
+   let vPen=0;
+   if(hasCons&&x.slot.dayIndex!==y.slot.dayIndex){
+    const vOld=violOf(busy[A])+violOf(busy[B]);
+    busy[A][x.slot.dayIndex]=false;busy[A][y.slot.dayIndex]=true;
+    busy[B][y.slot.dayIndex]=false;busy[B][x.slot.dayIndex]=true;
+    vPen=PEN*(violOf(busy[A])+violOf(busy[B])-vOld);
+    busy[A][x.slot.dayIndex]=true;busy[A][y.slot.dayIndex]=false;
+    busy[B][y.slot.dayIndex]=true;busy[B][x.slot.dayIndex]=false;
+   }
+   const d=delta(A,B,
+    W[A]-x.slot.weight+y.slot.weight,W[B]-y.slot.weight+x.slot.weight,
+    S[A]-x.slot.load+y.slot.load,S[B]-y.slot.load+x.slot.load,
+    T[A]-sat(x.slot)+sat(y.slot),T[B]-sat(y.slot)+sat(x.slot),C[A],C[B])+vPen;
+   if(d>0&&rnd()>=Math.exp(-d/temp))continue;
+   if(x.slot.dayIndex!==y.slot.dayIndex){
+    busy[A][x.slot.dayIndex]=false;busy[A][y.slot.dayIndex]=true;
+    busy[B][y.slot.dayIndex]=false;busy[B][x.slot.dayIndex]=true;
+   }
+   W[A]+=y.slot.weight-x.slot.weight;W[B]+=x.slot.weight-y.slot.weight;
+   S[A]+=y.slot.load-x.slot.load;S[B]+=x.slot.load-y.slot.load;
+   T[A]+=sat(y.slot)-sat(x.slot);T[B]+=sat(x.slot)-sat(y.slot);
+   owner[i]=B;owner[j]=A;current+=d;
+  }
+  if(current<bestScore-1e-9){bestScore=current;bestOwner=owner.slice();}
+ }
+ function delta(A,B,A2w,B2w,A2s,B2s,A2t,B2t,A2c,B2c){
+  return 10000*((A2w*A2w+B2w*B2w)-(W[A]*W[A]+W[B]*W[B]))+
+   100*((A2w*A2t+B2w*B2t)-(W[A]*T[A]+W[B]*T[B]))+
+   0.1*((A2s*A2s+B2s*B2s)-(S[A]*S[A]+S[B]*S[B]))+
+   0.01*((A2c*A2c+B2c*B2c)-(C[A]*C[A]+C[B]*C[B]));
+ }
+ chosen.forEach((a,i)=>{
+  a.person=people[bestOwner[i]];
+  a.swap=isSwap(a.person,a.slot);
+ });
+ return {chosen,usedSeed};
+}
+
+function repairConstraints(cfg,chosen){
+ const maxConsec=Number.isFinite(cfg.maxConsecutive)?cfg.maxConsecutive:Infinity;
+ const maxWeek=Number.isFinite(cfg.maxPerWeek)?cfg.maxPerWeek:Infinity;
+ if(maxConsec===Infinity&&maxWeek===Infinity)return{fixed:0,left:0};
+ const people=[...cfg.supervisors,...cfg.teachers];
+ const order={'السبت':0,'الأحد':1,'الاثنين':2,'الثلاثاء':3,'الأربعاء':4,'الخميس':5,'الجمعة':6};
+ const meta=chosen.map(a=>{const d=cfg.examDays[a.slot.dayIndex];return{week:d.week,weekday:d.weekday,dayIndex:a.slot.dayIndex};});
+ const list=people.map(()=>[]);
+ chosen.forEach((a,i)=>list[people.indexOf(a.person)].push(i));
+ const viol=items=>{
+  let v=0;const byWeek=new Map();
+  items.forEach(i=>{const w=meta[i].week;if(!byWeek.has(w))byWeek.set(w,[]);byWeek.get(w).push(order[meta[i].weekday]);});
+  byWeek.forEach(arr=>{
+   arr.sort((a,b)=>a-b);
+   if(arr.length>maxWeek)v+=arr.length-maxWeek;
+   let run=1;
+   for(let i=1;i<arr.length;i++){
+    if(arr[i]===arr[i-1]+1)run++;else run=1;
+    if(run>maxConsec)v++;
+   }
+  });
+  return v;
+ };
+ const total=()=>people.reduce((n,p,i)=>n+viol(list[i]),0);
+ const isSwapRole=(p,slot)=>(slot.kind==='head'&&p.role==='teacher')||(slot.kind==='monitor'&&p.role==='sup')||(slot.kind==='reserve'&&p.role==='sup');
+ const canTake=(p,i)=>{
+  const slot=chosen[i].slot,day=cfg.examDays[slot.dayIndex];
+  if(p.off.includes(day.weekday)||isExempt(p,day))return false;
+  if(list[people.indexOf(p)].some(j=>meta[j].dayIndex===slot.dayIndex))return false;
+  if(slot.restrictTeacher&&p.role!=='teacher')return false;
+  if(slot.kind==='head')return p.role==='sup'||cfg.allowMonitorAsSupervisor;
+  return p.role==='teacher'||cfg.allowSwap;
+ };
+ let fixed=0,left=total();
+ for(let iter=0;iter<600&&left>0;iter++){
+  let best=null;
+  for(let pi=0;pi<people.length;pi++){
+   if(!viol(list[pi]))continue;
+   for(const idx of list[pi].slice()){
+    for(let pj=0;pj<people.length;pj++){
+     if(pj===pi)continue;
+     const p=people[pj];
+     if(!canTake(p,idx))continue;
+     if(list[pj].length>=(p.role==='sup'?cfg.maxDaysSup:cfg.maxDaysTeacher))continue;
+     const before=viol(list[pi])+viol(list[pj]);
+     list[pi]=list[pi].filter(x=>x!==idx);list[pj].push(idx);
+     const after=viol(list[pi])+viol(list[pj]);
+     list[pj].pop();list[pi].push(idx);
+     if(after<before&&(!best||before-after>best.gain))best={pi,pj,idx,gain:before-after};
+    }
+   }
+  }
+  if(!best)break;
+  list[best.pi]=list[best.pi].filter(x=>x!==best.idx);
+  list[best.pj].push(best.idx);
+  chosen[best.idx].person=people[best.pj];
+  chosen[best.idx].swap=isSwapRole(people[best.pj],chosen[best.idx].slot);
+  left-=best.gain;fixed++;
+ }
+ // phase 2: pairwise swaps (exchange one duty each) to escape local minima
+ for(let iter=0;iter<1200&&left>0;iter++){
+  let best=null;
+  for(let pi=0;pi<people.length;pi++){
+   if(!viol(list[pi]))continue;
+   for(const i1 of list[pi].slice()){
+    for(let pj=0;pj<people.length;pj++){
+     if(pj===pi)continue;
+     for(const i2 of list[pj].slice()){
+      if(chosen[i1].slot.dayIndex===chosen[i2].slot.dayIndex)continue;
+      if(!canTake(people[pj],i1)||!canTake(people[pi],i2))continue;
+      const before=viol(list[pi])+viol(list[pj]);
+      list[pi]=list[pi].filter(x=>x!==i1);list[pj]=list[pj].filter(x=>x!==i2);
+      list[pj].push(i1);list[pi].push(i2);
+      const after=viol(list[pi])+viol(list[pj]);
+      list[pj]=list[pj].filter(x=>x!==i1);list[pi]=list[pi].filter(x=>x!==i2);
+      list[pi].push(i1);list[pj].push(i2);
+      if(after<before&&(!best||before-after>best.gain))best={pi,pj,i1,i2,gain:before-after};
+     }
+    }
+   }
+  }
+  if(!best)break;
+  list[best.pi]=list[best.pi].filter(x=>x!==best.i1);
+  list[best.pj]=list[best.pj].filter(x=>x!==best.i2);
+  list[best.pj].push(best.i1);list[best.pi].push(best.i2);
+  chosen[best.i1].person=people[best.pj];
+  chosen[best.i2].person=people[best.pi];
+  chosen[best.i1].swap=isSwapRole(people[best.pj],chosen[best.i1].slot);
+  chosen[best.i2].swap=isSwapRole(people[best.pi],chosen[best.i2].slot);
+  left-=best.gain;fixed++;
+ }
+ // phase 3: plateau traversal with random pairwise swaps
+ for(let iter=0;iter<30000&&left>0;iter++){
+  const i1=Math.floor(Math.random()*chosen.length);
+  const p1=people.indexOf(chosen[i1].person);
+  const pj=Math.floor(Math.random()*people.length);
+  if(pj===p1)continue;
+  if(!canTake(people[pj],i1))continue;
+  const arr=list[pj];if(!arr.length)continue;
+  const i2=arr[Math.floor(Math.random()*arr.length)];
+  if(chosen[i2].slot.dayIndex===chosen[i1].slot.dayIndex)continue;
+  if(!canTake(people[p1],i2))continue;
+  const before=viol(list[p1])+viol(list[pj]);
+  list[p1]=list[p1].filter(x=>x!==i1);list[pj]=list[pj].filter(x=>x!==i2);
+  list[pj].push(i1);list[p1].push(i2);
+  const after=viol(list[p1])+viol(list[pj]);
+  if(after<=before){
+   chosen[i1].person=people[pj];chosen[i2].person=people[p1];
+   chosen[i1].swap=isSwapRole(people[pj],chosen[i1].slot);
+   chosen[i2].swap=isSwapRole(people[p1],chosen[i2].slot);
+   left=Math.max(0,left-(before-after));
+   if(before>after)fixed++;
+  }else{
+   list[pj]=list[pj].filter(x=>x!==i1);list[p1]=list[p1].filter(x=>x!==i2);
+   list[p1].push(i1);list[pj].push(i2);
+  }
+ }
+ return{fixed,left:Math.max(0,left)};
+}
+
+async function generate(){
+ if(isGenerating)return;
+ isGenerating=true;
+ cancelRequested=false;
+ $('generateBtn').disabled=true;
+ $('generateBtn2').disabled=true;
+ try{
+  updateProgress(5,'جمع المدخلات...');
+  await sleep(0);
+  const cfg=collect(),warnings=[];
+  const slots=[];
+  updateProgress(12,'بناء المقاعد...');
+  await sleep(0);
+  cfg.examDays.forEach((day,dayIndex)=>{
+   cfg.halls.forEach((h,hallIndex)=>{
+    const slotInfo={dayIndex,hallIndex,students:h.students,
+     load:h.students?h.students/h.total:0,weight:day.weekday==='السبت'?2:1,
+     restrictTeacher:!!h.noSupervisor};
+    if(!h.noSupervisor)slots.push({...slotInfo,kind:'head',key:`${dayIndex}_${hallIndex}_head`});
+    for(let j=0;j<h.monitors;j++)
+     slots.push({...slotInfo,kind:'monitor',key:`${dayIndex}_${hallIndex}_m${j}`});
+   });
+   for(let r=0;r<cfg.reserveCount;r++)
+    slots.push({dayIndex,hallIndex:-1,kind:'reserve',students:null,load:0,
+     weight:day.weekday==='السبت'?2:1,restrictTeacher:false,key:`${dayIndex}_reserve_${r}`});
+  });
+
+  updateProgress(18,'توزيع التكليفات...');
+  await sleep(0);
+  const chosen=await solveAssignments(cfg,slots);
+  if(chosen.length===0)
+   throw Error('لا يوجد أي شخص متاح لتغطية أي مقعد: تحقق من الإجازات والإعفاءات والعطل، أو زد عدد الكادر.');
+
+  updateProgress(55,'تحسين العدالة...');
+  await sleep(0);
+  const {chosen:balanced,usedSeed}=await balanceFairness(cfg,chosen,cfg.seed);
+  updateProgress(82,'ضبط القيود...');
+  await sleep(0);
+  const rep=repairConstraints(cfg,balanced);
+
+  updateProgress(94,'بناء الجداول...');
+  await sleep(0);
+  const rows=cfg.examDays.map(day=>({
+   ...day,
+   halls:cfg.halls.map(h=>({hall:h.hall,name:h.name,head:null,monitors:[],noSupervisor:!!h.noSupervisor})),
+   reserves:[]
+  }));
+  balanced.sort((a,b)=>a.slot.dayIndex-b.slot.dayIndex||a.slot.hallIndex-b.slot.hallIndex)
+   .forEach(({person,slot,swap})=>{
+    const examDay=cfg.examDays[slot.dayIndex];
+    const role=slot.kind==='head'?(swap?'supSwap':'head'):
+     slot.kind==='reserve'?(swap?'swap':'reserve'):(swap?'swap':'monitor');
+    assign(person,examDay,role,slot);
+    const row=rows[slot.dayIndex];
+    if(slot.kind==='reserve'){
+     row.reserves.push({name:person.name,role,slotKey:slot.key});
+    }else{
+     const rh=row.halls[slot.hallIndex];
+     if(slot.kind==='head')rh.head={name:person.name,role,slotKey:slot.key};
+     else rh.monitors.push({name:person.name,role,slotKey:slot.key});
+    }
+   });
+  rows.forEach((row,dayIndex)=>{
+   let missingHeads=0,missingMon=0;
+   row.halls.forEach((rh,hallIndex)=>{
+    if(!rh.head&&!rh.noSupervisor)missingHeads++;
+    while(rh.monitors.length<cfg.halls[hallIndex].monitors){rh.monitors.push(null);missingMon++;}
+   });
+   if(missingHeads||missingMon)
+    warnings.push({day:cfg.examDays[dayIndex].label,missingHeads,missingMon});
+  });
+  const all=[...cfg.supervisors,...cfg.teachers];
+  if(cfg.reserveCount>0){
+   rows.forEach((row,dayIndex)=>{
+    const short=cfg.reserveCount-(row.reserves||[]).length;
+    if(short>0)warnings.push({day:cfg.examDays[dayIndex].label,missingHeads:0,missingMon:0,missingReserves:short});
+   });
+  }
+  if(rep.left>0)warnings.push({day:'—',missingHeads:0,missingMon:0,note:'تعذّر الالتزام الكامل بقيود الأيام المتتالية أو التكليفات الأسبوعية في '+rep.left+' حالة.'});
+  if(cfg.holidays.length&&!cfg.examStart)warnings.push({day:'—',missingHeads:0,missingMon:0,note:'أضفت عطلة رسمية دون تحديد تاريخ بداية الامتحانات، فلن تُطبَّق العطل.'});
+  if(cfg.minDays>0)all.forEach(p=>{
+   if(p.days<cfg.minDays&&!p.off.length&&!p.exam.length)
+    warnings.push({day:'—',missingHeads:0,missingMon:0,note:'انتباه: '+p.name+' لديه '+p.days+' تكليف أقل من الحد الأدنى '+cfg.minDays});
+  });
+
+  lastResult={...cfg,rows,warnings,all,createdAt:new Date().toISOString(),seedUsed:usedSeed};
+  logAudit('إنشاء التوزيع','القسم: '+(cfg.dept||'—')+'، أيام: '+cfg.examDays.length+'، الرقم المرجعي: '+usedSeed);
+  renderSchedule(lastResult);renderStats(lastResult);renderDays(lastResult);
+  renderComp(lastResult);renderCards(lastResult);
+  addHistory(lastResult);renderHistory();
+  saveState();saveResult();
+  updateProgress(100,'تم');
+  await sleep(400);
+  hideProgress();
+  showPage('schedule');
+ }catch(e){
+  hideProgress();
+  if(String(e.message).includes('أُلغي')){message(e.message,'warn');}
+  else{message(e.message,'bad');showPage('settings');}
+ }finally{
+  isGenerating=false;
+  $('generateBtn').disabled=false;
+  $('generateBtn2').disabled=false;
+ }
+}
+function message(msg,kind){$('settingsMessage').innerHTML='<div class="status '+kind+'">'+esc(msg)+'</div>';}
+
+function renderSchedule(r){
+ let html='<div class="schedule-header">';
+ html+='<div class="schedule-title">جداول مراقبات امتحانات</div>';
+ html+='<div class="schedule-meta">';
+ html+='<span><b>الكلية:</b> '+esc(r.college||'—')+'</span>';
+ html+='<span><b>القسم:</b> '+esc(r.dept||'—')+'</span>';
+ html+='<span><b>المرحلة:</b> '+esc(r.stage||'—')+'</span>';
+ html+='</div></div>';
+ html+=r.warnings.length
+  ?'<div class="status bad">التوزيع غير مكتمل، توجد '+r.warnings.length+' حالة نقص.</div>'
+  :'<div class="status ok">اكتمل التوزيع دون نقص. اضغط على أي اسم للتعديل.</div>';
+ if(r.halls.some(h=>h.students===null))
+  html+='<div class="status bad">حقل طلاب القاعات فارغ.</div>';
+
+ let currentWeek=0;
+ r.rows.forEach((row,dayIndex)=>{
+  if(row.week!==currentWeek){
+   if(currentWeek!==0)html+='</tbody></table></div>';
+   currentWeek=row.week;
+   if(r.weeks>1)html+='<div class="week-title">'+WEEK_NAMES[currentWeek-1]+'</div>';
+   html+='<div class="table-wrap"><table class="schedule-table"><thead><tr><th>اليوم</th>'+
+    r.halls.map(h=>'<th>'+esc(h.name||('القاعة '+h.hall))+(h.students!==null?' ('+h.students+')':'')+
+     (h.noSupervisor?'<br><span class="muted">دون مشرف</span>':'')+'</th>').join('')+
+    (r.reserveCount>0?'<th>احتياط</th>':'')+'</tr></thead><tbody>';
+  }
+  html+='<tr><th>'+esc(row.weekday)+(row.date?'<br><span class="muted">'+esc(row.date)+'</span>':'')+(row.weekday==='السبت'?'<br><span class="muted">مراقبتان</span>':'')+'</th>';
+  row.halls.forEach((h,hallIndex)=>{
+   const items=[];
+   if(!h.noSupervisor){
+    items.push(h.head
+     ?'<span class="person-chip chip-head" data-day="'+dayIndex+'" data-hall="'+hallIndex+'" data-role="head" data-name="'+esc(h.head.name)+'">'+
+      (h.head.role==='supSwap'?'مشرف بالتبادل: ':'مشرف: ')+esc(h.head.name)+'</span>'
+     :'<span class="person-chip chip-missing">نقص مشرف</span>');
+   }
+   h.monitors.forEach((m,mi)=>{
+    items.push(m
+     ?'<span class="person-chip '+(m.role==='swap'?'chip-swap':'chip-mon')+'" data-day="'+dayIndex+'" data-hall="'+hallIndex+'" data-role="monitor" data-idx="'+mi+'" data-name="'+esc(m.name)+'">'+
+      (m.role==='swap'?'مراقب بالتبادل: ':'مراقب: ')+esc(m.name)+'</span>'
+     :'<span class="person-chip chip-missing">نقص مراقب</span>');
+   });
+   html+='<td>'+items.join('')+'</td>';
+  });
+  if(r.reserveCount>0){
+   const res=row.reserves||[];
+   html+='<td>'+res.map(x=>
+    '<span class="person-chip chip-reserve" data-day="'+dayIndex+'" data-hall="-1" data-role="reserve" data-name="'+esc(x.name)+'">'+esc(x.name)+'</span>'
+   ).join('')+'</td>';
+  }
+  html+='</tr>';
+ });
+ if(r.rows.length)html+='</tbody></table></div>';
+ html+='<p class="muted">أُنشئ: '+new Date(r.createdAt).toLocaleString()+
+  ' — الرقم المرجعي للتوزيع: '+esc(r.seedUsed||'—')+'</p>';
+ $('scheduleContent').innerHTML=html;
+
+ document.querySelectorAll('#scheduleContent .person-chip[data-day]').forEach(el=>{
+  el.addEventListener('click',e=>{e.stopPropagation();openEditModal(el);});
+ });
+}
+
+function openEditModal(el){
+ if(!lastResult)return;
+ const dayIndex=Number(el.dataset.day);
+ const hallIndex=Number(el.dataset.hall);
+ const role=el.dataset.role;
+ const idx=el.dataset.idx?Number(el.dataset.idx):null;
+ const currentName=el.dataset.name;
+ const day=lastResult.examDays[dayIndex];
+
+ const busyMap={};
+ const eligible=lastResult.all.filter(p=>{
+  if(p.off.includes(day.weekday)||isExempt(p,day))return false;
+  const busy=p.assignments.some(a=>a.week===day.week&&a.weekday===day.weekday);
+  busyMap[p.name]=busy;
+  if(busy&&p.name!==currentName&&!currentName)return false;
+  if(role==='head'){
+   if(hallIndex>=0&&lastResult.halls[hallIndex].noSupervisor)return false;
+   return p.role==='sup'||lastResult.allowMonitorAsSupervisor;
+  }
+  if(role==='reserve')return p.role==='teacher'||lastResult.allowSwap;
+  return p.role==='teacher'||lastResult.allowSwap;
+ });
+
+ currentEditTarget={dayIndex,hallIndex,role,idx,currentName,eligible,day,busyMap};
+ const roleLabel=role==='head'?'مشرف':role==='reserve'?'احتياط':'مراقب';
+ const hallName=hallIndex>=0?(lastResult.halls[hallIndex]?.name||('قاعة '+(hallIndex+1))):'احتياط';
+ $('editTitle').textContent='تعديل '+roleLabel+' — '+day.label+'، '+hallName;
+ $('editSearch').value='';
+ renderEditList('');
+ $('editModal').hidden=false;
+ $('editSearch').focus();
+}
+function renderEditList(filter){
+ if(!currentEditTarget)return;
+ const {eligible,currentName}=currentEditTarget;
+ const f=(filter||'').trim().toLowerCase();
+ const filtered=f?eligible.filter(p=>p.name.toLowerCase().includes(f)):eligible;
+ $('editList').innerHTML=filtered.length
+  ?filtered.map(p=>'<div class="edit-item'+(p.name===currentName?' current':'')+
+    '" data-pick-name="'+esc(p.name)+'"><span>'+esc(p.name)+
+    (p.name===currentName?' <span class="muted">(الحالي)</span>':
+      (currentEditTarget.busyMap&&currentEditTarget.busyMap[p.name]?' <span class="muted">(مشغول — تبديل)</span>':''))+
+    '</span><span class="muted">'+p.days+' يوم / '+p.weightedDays+' مراقبة</span></div>').join('')
+  :'<div style="padding:14px" class="muted">لا يوجد مؤهلون.</div>';
+}
+function closeEditModal(){$('editModal').hidden=true;currentEditTarget=null;}
+function applyManualEdit(newName){
+ if(!currentEditTarget||!lastResult)return;
+ const {dayIndex,hallIndex,role,idx,currentName,day}=currentEditTarget;
+ if(newName===currentName){closeEditModal();return;}
+ const oldPerson=lastResult.all.find(p=>p.name===currentName);
+ const newPerson=lastResult.all.find(p=>p.name===newName);
+ if(!newPerson){alert('الاسم غير موجود.');closeEditModal();return;}
+ const busyNew=newPerson.assignments.some(a=>a.week===day.week&&a.weekday===day.weekday);
+ let swapBack=null;
+ if(busyNew&&newPerson.name!==currentName){
+  swapBack=newPerson.assignments.find(a=>a.week===day.week&&a.weekday===day.weekday)||null;
+  if(!oldPerson){alert('لا يمكن شغل مقعد فارغ بمكلَّف في اليوم نفسه إلا بتبديل.');return;}
+  const needSup=!!swapBack&&(swapBack.role==='head'||swapBack.role==='supSwap');
+  const okRole=needSup?(oldPerson.role==='sup'||lastResult.allowMonitorAsSupervisor)
+   :(oldPerson.role==='teacher'||lastResult.allowSwap);
+  if(!swapBack||!okRole){alert('لا يمكن التبديل: اختلاف الأدوار أو القيود.');return;}
+ }
+ if(oldPerson){
+  const i=oldPerson.assignments.findIndex(a=>a.week===day.week&&a.weekday===day.weekday);
+  if(i>=0)oldPerson.assignments.splice(i,1);
+  recalcPerson(oldPerson);
+ }
+ if(swapBack){
+  const j=newPerson.assignments.indexOf(swapBack);
+  if(j>=0)newPerson.assignments.splice(j,1);
+  recalcPerson(newPerson);
+ }
+ const slot={dayIndex,hallIndex,
+  students:hallIndex>=0?lastResult.halls[hallIndex].students:null,
+  load:hallIndex>=0&&lastResult.halls[hallIndex].students?lastResult.halls[hallIndex].students/lastResult.halls[hallIndex].total:0,
+  weight:day.weekday==='السبت'?2:1,
+  kind:role==='head'?'head':(role==='reserve'?'reserve':'monitor'),key:'manual'};
+ assign(newPerson,day,role,slot);
+ const row=lastResult.rows[dayIndex];
+ if(hallIndex>=0){
+  if(role==='head')row.halls[hallIndex].head={name:newPerson.name,role:'head',slotKey:'manual'};
+  else if(idx!==null)row.halls[hallIndex].monitors[idx]={name:newPerson.name,role:'monitor',slotKey:'manual'};
+ }else{
+  const r=row.reserves.findIndex(x=>x.name===currentName);
+  if(r>=0)row.reserves[r]={name:newPerson.name,role,slotKey:'manual'};
+ }
+ if(swapBack){
+  const d2=lastResult.examDays.findIndex(x=>x.week===swapBack.week&&x.weekday===swapBack.weekday);
+  if(d2>=0){
+   const role2=(swapBack.role==='head'||swapBack.role==='supSwap')?(oldPerson.role==='sup'?'head':'supSwap')
+    :(swapBack.role==='reserve'?'reserve':(oldPerson.role==='teacher'?'monitor':'swap'));
+   assign(oldPerson,lastResult.examDays[d2],role2,{dayIndex:d2,hallIndex:swapBack.hall-1,
+    students:swapBack.students,load:swapBack.load,weight:swapBack.weight,
+    kind:role2==='reserve'?'reserve':((role2==='head'||role2==='supSwap')?'head':'monitor'),key:'swap'});
+   const row2=lastResult.rows[d2];
+   if(swapBack.hall>0){
+    const rh2=row2.halls[swapBack.hall-1];
+    if(role2==='head'||role2==='supSwap')rh2.head={name:oldPerson.name,role:role2,slotKey:'swap'};
+    else{
+     const mi=rh2.monitors.findIndex(m=>m&&m.name===newPerson.name);
+     if(mi>=0)rh2.monitors[mi]={name:oldPerson.name,role:role2,slotKey:'swap'};
+    }
+   }else{
+    const ri=row2.reserves.findIndex(x=>x.name===newPerson.name);
+    if(ri>=0)row2.reserves[ri]={name:oldPerson.name,role:role2,slotKey:'swap'};
+   }
+  }
+ }
+ const hallName=hallIndex>=0?(lastResult.halls[hallIndex]?.name||('قاعة '+(hallIndex+1))):'احتياط';
+ logAudit('تعديل يدوي',day.label+' — '+hallName+' — '+role+': '+currentName+' → '+newName);
+ closeEditModal();
+ renderSchedule(lastResult);renderStats(lastResult);renderDays(lastResult);
+ renderComp(lastResult);renderCards(lastResult);
+ saveState();saveResult();
+}
+function recalcPerson(p){
+ p.days=0;p.weightedDays=0;p.studentLoad=0;p.head=0;p.monitor=0;p.swap=0;p.supSwap=0;p.reserve=0;
+ p.saturdayWork=0;p.hallCounts={};
+ p.assignments.forEach(a=>{
+  p.days++;
+  if(a.role==='head')p.head++;
+  else if(a.role==='supSwap')p.supSwap++;
+  else if(a.role==='monitor')p.monitor++;
+  else if(a.role==='swap')p.swap++;
+  else if(a.role==='reserve')p.reserve++;
+  p.weightedDays+=a.weight;
+  p.studentLoad+=a.load;
+  if(a.weight===2)p.saturdayWork++;
+  if(a.hall>0)p.hallCounts[a.hall]=(p.hallCounts[a.hall]||0)+1;
+ });
+}
+
+function auditDistribution(r){
+ const conflicts=[];
+ r.all.forEach(p=>{
+  const seen={};
+  p.assignments.forEach(a=>{
+   if(seen[a.day])conflicts.push(p.name+': مكلّف مرتين في '+a.day+'.');
+   seen[a.day]=true;
+   if(p.off.includes(a.weekday))conflicts.push(p.name+': مكلّف في يوم إجازته.');
+   if(isExempt(p,{weekday:a.weekday,week:a.week}))conflicts.push(p.name+': مكلّف في يوم امتحان مادته أو تعويضه.');
+  });
+  const maxD=p.role==='sup'?r.maxDaysSup:r.maxDaysTeacher;
+  if(Number.isFinite(maxD)&&p.days>maxD)conflicts.push(p.name+': '+p.days+' أيام > الحد '+maxD+'.');
+ });
+ const range=(list,key)=>{
+  if(!list.length)return null;
+  const vals=list.map(p=>p[key]);
+  const min=Math.min(...vals),max=Math.max(...vals);
+  return{min,max,diff:max-min,
+   maxNames:list.filter(p=>p[key]===max).map(p=>p.name),
+   minNames:list.filter(p=>p[key]===min).map(p=>p.name)};
+ };
+ const fairness=[];
+ let fairnessWarn=false;
+ [['المشرفون',r.supervisors],['المراقبون',r.teachers]].forEach(([title,list])=>{
+  if(!list.length)return;
+  const w=range(list,'weightedDays');
+  const d=range(list,'days');
+  if(w.diff>1)fairnessWarn=true;
+  fairness.push(title+': المراقبات '+w.min+' إلى '+w.max+' (فرق '+w.diff+').');
+  fairness.push(title+': الأيام '+d.min+' إلى '+d.max+'.');
+  if(w.diff>1)fairness.push('الأعلى: '+w.maxNames.join('، ')+' — الأقل: '+w.minNames.join('، '));
+ });
+ const required=r.halls.reduce((n,h)=>n+h.total,0)*r.examDays.length;
+ const covered=r.all.reduce((n,p)=>n+p.days,0)-r.all.reduce((n,p)=>n+p.reserve,0);
+ const coverage=[];
+ r.rows.forEach((row)=>{
+  row.halls.forEach((h,hallIndex)=>{
+   const nm=esc(h.name||('القاعة '+h.hall));
+   if(!h.noSupervisor&&!h.head)coverage.push(row.label+'، '+nm+': نقص مشرف.');
+   const missing=r.halls[hallIndex].monitors-h.monitors.filter(Boolean).length;
+   if(missing>0)coverage.push(row.label+'، '+nm+': نقص '+missing+' مراقب.');
+  });
+ });
+ const card=(title,items,okText,kind,forceOk)=>{
+  const bad=forceOk===undefined?items.length>0:!forceOk;
+  const cls=bad?kind:'ok';
+  const icon=bad?(kind==='warn'?'⚠ ':'✗ '):'✓ ';
+  const head=icon+title+(bad?'':' : '+okText);
+  return '<div class="audit-card"><h3>'+title+'</h3><div class="status '+cls+'">'+head+'</div>'+
+   (items.length?'<ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>';
+ };
+ return '<h2>مدقق التوزيع</h2><div class="audit-grid">'+
+  card('التعارضات',conflicts,'لا تعارض','bad')+
+  card('العدالة',fairness,'الفرق مراقبة واحدة على الأكثر',fairnessWarn?'warn':'ok',!fairnessWarn)+
+  card('التغطية',coverage.length?['المقاعد '+covered+'/'+required+'.',...coverage]:[],
+   'جميع القاعات مغطاة ('+covered+'/'+required+')','bad')+'</div>';
+}
+
+function renderStats(r){
+ const required=r.halls.reduce((n,h)=>n+h.total,0)*r.examDays.length;
+ const reserveCovered=r.all.reduce((n,p)=>n+p.reserve,0);
+ const covered=r.all.reduce((n,p)=>n+p.days,0)-reserveCovered;
+ const supSwap=r.all.reduce((n,p)=>n+p.supSwap,0);
+ const monSwap=r.all.reduce((n,p)=>n+p.swap,0);
+ const dutyLabel=v=>v===1?'مراقبة واحدة':v===2?'مراقبتان':v<=10?v+' مراقبات':v+' مراقبة';
+ const distChart=(title,list,cls)=>{
+  if(!list.length)return '';
+  const counts={};
+  list.forEach(p=>counts[p.weightedDays]=(counts[p.weightedDays]||0)+1);
+  const vals=Object.keys(counts).map(Number).sort((a,b)=>a-b);
+  const maxCount=Math.max(...vals.map(v=>counts[v]));
+  return '<h3>'+title+'</h3>'+vals.map(v=>'<div class="barline"><span class="barname">'+dutyLabel(v)+
+   '</span><div class="barbg"><div class="bar '+cls+'" style="width:'+(counts[v]/maxCount*100).toFixed(1)+
+   '%"></div></div><span class="barvalue">'+counts[v]+'</span></div>').join('');
+ };
+ const satPeople=r.all.filter(p=>p.assignments.some(a=>a.weight===2));
+ let html='<h2>الإحصائيات — القسم: '+esc(r.dept||'—')+'</h2>';
+ html+='<div class="summary-chart"><h2>ملخص</h2>';
+ html+=r.warnings.length?'<div class="status bad">التوزيع غير مكتمل.</div>':'<div class="status ok">✓ اكتمل</div>';
+ html+=distChart('المشرفون',r.supervisors,'sup');
+ html+=distChart('المراقبون',r.teachers,'');
+ if(satPeople.length)html+='<div class="sat-note">السبت: '+satPeople.length+' أشخاص</div>';
+ html+='</div>';
+ html+=auditDistribution(r);
+ html+='<div class="cards">'
+  +'<div class="metric"><b>'+r.weeks+'</b><span>الأسابيع</span></div>'
+  +'<div class="metric"><b>'+r.examDays.length+'</b><span>أيام الامتحانات</span></div>'
+  +'<div class="metric"><b>'+covered+'/'+required+'</b><span>المقاعد</span></div>'
+  +(r.reserveCount>0?'<div class="metric"><b>'+reserveCovered+'/'+(r.reserveCount*r.examDays.length)+'</b><span>الاحتياط</span></div>':'')
+  +'<div class="metric"><b>'+r.halls.length+'</b><span>القاعات</span></div>'
+  +'<div class="metric"><b>'+r.supervisors.length+'</b><span>المشرفون</span></div>'
+  +'<div class="metric"><b>'+r.teachers.length+'</b><span>المراقبون</span></div>'
+  +'<div class="metric"><b>'+supSwap+'</b><span>مشرف بالتبادل</span></div>'
+  +'<div class="metric"><b>'+monSwap+'</b><span>مراقب بالتبادل</span></div>'
+  +'</div>';
+ if(r.warnings.length){
+  html+='<h3>النواقص</h3><ul>'+
+   r.warnings.map(w=>'<li>'+esc(w.day)+': '+esc(w.note||('نقص '+w.missingHeads+' مشرف و'+w.missingMon+' مراقب'+(w.missingReserves?' و'+w.missingReserves+' احتياط':'')))+'</li>').join('')+'</ul>';
+ }
+ html+='<p class="muted">أُنشئ: '+new Date(r.createdAt).toLocaleString()+'</p>';
+ $('statsContent').innerHTML=html;
+}
+
+function renderDays(r){
+ const byDays=(a,b)=>b.weightedDays-a.weightedDays||b.studentLoad-a.studentLoad||a.name.localeCompare(b.name,'ar');
+ const withSwap=(total,swap)=>total+(swap?' ('+swap+' بالتبادل)':'');
+ const notes=p=>{
+  const parts=[];
+  if(p.off.length)parts.push('غياب: '+p.off.join('، '));
+  const exam=examText(p);
+  if(exam!=='—')parts.push('مادة: '+exam);
+  if(p.saturdayWork)parts.push('سبت: '+p.saturdayWork+'x');
+  if(p.dept)parts.push('قسم: '+p.dept);
+  return parts.join('، ')||'—';
+ };
+ const section=(title,list)=>{
+  if(!list.length)return '';
+  const loads=list.map(p=>p.studentLoad);
+  const min=Math.min(...loads),max=Math.max(...loads);
+  const pill=v=>{const cls=max===min?'load-mid':v>=max-(max-min)*0.25?'load-high':v<=min+(max-min)*0.25?'load-low':'load-mid';
+   return '<span class="load-pill '+cls+'">'+v.toFixed(1)+'</span>';};
+  return '<tr class="section-row"><td colspan="7">'+title+'</td></tr>'+
+   list.slice().sort(byDays).map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+withSwap(p.head+p.supSwap,p.supSwap)+
+    '</td><td>'+withSwap(p.monitor+p.swap,p.swap)+'</td><td>'+p.days+'</td><td><b>'+p.weightedDays+
+    '</b></td><td>'+pill(p.studentLoad)+'</td><td>'+esc(notes(p))+'</td></tr>').join('');
+ };
+ const totalDuties=r.all.reduce((n,p)=>n+p.weightedDays,0);
+ const avgLoad=r.all.length?r.all.reduce((n,p)=>n+p.studentLoad,0)/r.all.length:0;
+ const maxPerson=r.all.slice().sort((a,b)=>b.studentLoad-a.studentLoad)[0];
+ const minPerson=r.all.slice().sort((a,b)=>a.studentLoad-b.studentLoad)[0];
+ let html='<h2>كشف الأيام — القسم: '+esc(r.dept||'—')+'</h2>';
+ html+='<div class="table-wrap"><table class="days-table"><thead><tr><th>الاسم</th><th>إشراف</th><th>مراقبة</th>'+
+  '<th>الأيام</th><th>مراقبات موزونة</th><th>العبء</th><th>ملاحظات</th></tr></thead><tbody>';
+ html+=section('المشرفون',r.supervisors);
+ html+=section('المراقبون',r.teachers);
+ html+='</tbody></table></div>';
+ html+='<div class="cards">'
+  +'<div class="metric"><b>'+totalDuties+'</b><span>مجموع المراقبات</span></div>'
+  +'<div class="metric"><b>'+avgLoad.toFixed(1)+'</b><span>متوسط العبء</span></div>'
+  +'<div class="metric"><b>'+(maxPerson?maxPerson.studentLoad.toFixed(1):'—')+'</b><span>أعلى: '+esc(maxPerson?maxPerson.name:'—')+'</span></div>'
+  +'<div class="metric"><b>'+(minPerson?minPerson.studentLoad.toFixed(1):'—')+'</b><span>أقل: '+esc(minPerson?minPerson.name:'—')+'</span></div>'
+  +'</div>';
+ html+='<p class="muted">السبت مراقبتان — أُنشئ: '+new Date(r.createdAt).toLocaleString()+'</p>';
+ $('daysContent').innerHTML=html;
+}
+
+function renderComp(r){
+ if(!r){$('compContent').innerHTML='<p class="muted">لم يُنشأ التوزيع بعد.</p>';return;}
+ const kept={};
+ document.querySelectorAll('[data-comp-day]').forEach(x=>{kept[x.dataset.compDay]=kept[x.dataset.compDay]||{};kept[x.dataset.compDay].day=x.value;});
+ document.querySelectorAll('[data-comp-week]').forEach(x=>{kept[x.dataset.compWeek]=kept[x.dataset.compWeek]||{};kept[x.dataset.compWeek].week=x.value;});
+ const withSat=r.all.filter(p=>p.saturdayWork>0);
+ let html='<h2>تعويضات السبت — القسم: '+esc(r.dept||'—')+'</h2>';
+ html+='<div class="note">من عمل السبت يستحق يوماً تعويضياً. حدّد يوم التعويض لمنعه من التكليف فيه. تُحفظ التعويضات مع النموذج وتُطبَّق عند إعادة التوليد.</div>';
+ if(!withSat.length){
+  html+='<p class="muted">لا أحد عمل السبت.</p>';
+ }else{
+  html+='<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>سبت</th><th>رصيد</th><th>تعويض مسجّل</th><th>إضافة تعويض</th></tr></thead><tbody>';
+  withSat.forEach(p=>{
+   const balance=p.saturdayWork-(p.compDays||[]).length;
+   const k=kept[p.name]||{};
+   const weekOpts='<option value="">— الأسبوع —</option>'+Array.from({length:r.weeks},(_,i)=>'<option value="'+(i+1)+'"'+(k.week===String(i+1)?' selected':'')+'>'+WEEK_NAMES[i]+'</option>').join('');
+   const dayOpts='<option value="">— يوم —</option>'+DAYS.map(d=>'<option value="'+d+'"'+(k.day===d?' selected':'')+'>'+d+'</option>').join('');
+   html+='<tr><td>'+esc(p.name)+'</td><td>'+p.saturdayWork+'</td><td><b>'+balance+'</b></td><td>'+
+    ((p.compDays||[]).map((c,ci)=>'<span class="comp-chip">'+(WEEK_NAMES[c.week-1]||'')+' '+c.weekday+
+      '<button type="button" class="comp-del" data-comp-del="'+esc(p.name)+'" data-comp-idx="'+ci+'" aria-label="حذف التعويض">×</button></span>').join(' ')||'—')+'</td>'+
+    '<td><div style="display:flex;gap:4px;flex-wrap:wrap">'+
+    '<select data-comp-week="'+esc(p.name)+'" style="width:120px">'+weekOpts+'</select>'+
+    '<select data-comp-day="'+esc(p.name)+'" style="width:90px">'+dayOpts+'</select>'+
+    '<button class="small green" data-add-comp="'+esc(p.name)+'">+</button></div></td></tr>';
+  });
+  html+='</tbody></table></div>';
+ }
+ html+='<p class="muted">أُنشئ: '+new Date(r.createdAt).toLocaleString()+'</p>';
+ $('compContent').innerHTML=html;
+ document.querySelectorAll('[data-comp-del]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   const name=btn.dataset.compDel;
+   const idx=Number(btn.dataset.compIdx);
+   const person=r.all.find(p=>p.name===name);
+   if(!person||!person.compDays)return;
+   person.compDays.splice(idx,1);
+   compRecords[name]=person.compDays.map(c=>({weekday:c.weekday,week:c.week}));
+   logAudit('حذف تعويض',name);
+   renderComp(r);saveState();saveResult();
+  });
+ });
+ document.querySelectorAll('[data-add-comp]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   const name=btn.dataset.addComp;
+   const person=r.all.find(p=>p.name===name);if(!person)return;
+   const daySel=document.querySelector('[data-comp-day="'+CSS.escape(name)+'"]');
+   const weekSel=document.querySelector('[data-comp-week="'+CSS.escape(name)+'"]');
+   const day=daySel?daySel.value:'';
+   const weekNum=weekSel&&weekSel.value?Number(weekSel.value):1;
+   if(!day){alert('اختر اليوم.');return;}
+   if((person.compDays||[]).some(c=>c.weekday===day&&c.week===weekNum)){alert('مضاف سابقاً.');return;}
+   person.compDays=person.compDays||[];
+   person.compDays.push({weekday:day,week:weekNum});
+   compRecords[name]=person.compDays.map(c=>({weekday:c.weekday,week:c.week}));
+   logAudit('إضافة تعويض',name+' — '+WEEK_NAMES[weekNum-1]+' '+day);
+   renderComp(r);saveState();saveResult();
+  });
+ });
+}
+
+function renderCards(r){
+ if(!r){$('cardsContent').innerHTML='<p class="muted">لم يُنشأ التوزيع بعد.</p>';return;}
+ let html='<h2>بطاقات التكليف</h2><div class="note no-print">استخدم زر الطباعة أعلاه.</div>';
+ r.all.forEach(p=>{
+  html+='<div class="card-print"><h3>بطاقة: '+esc(p.name)+'</h3>';
+  html+='<div class="grid-info">'+
+   '<div><b>القسم:</b> '+esc(p.dept||'—')+'</div>'+
+   '<div><b>الدور:</b> '+(p.role==='sup'?'مشرف':'مراقب')+'</div>'+
+   '<div><b>الأيام الفعلية:</b> '+p.days+'</div>'+
+   '<div><b>المراقبات الموزونة:</b> '+p.weightedDays+'</div>'+
+   '<div><b>عبء الطلبة:</b> '+p.studentLoad.toFixed(1)+'</div>'+
+   '<div><b>أيام السبت:</b> '+p.saturdayWork+'</div></div>';
+  if(p.assignments.length){
+   html+='<table><thead><tr><th>الأسبوع</th><th>اليوم</th><th>القاعة</th><th>الدور</th><th>طلاب</th></tr></thead><tbody>';
+   p.assignments.slice().sort((a,b)=>a.week-b.week||DAYS.indexOf(a.weekday)-DAYS.indexOf(b.weekday)).forEach(a=>{
+    const roleLabel=a.role==='head'?'مشرف':a.role==='supSwap'?'مشرف بالتبادل':
+     a.role==='swap'?'مراقب بالتبادل':a.role==='reserve'?'احتياط':'مراقب';
+    const hallDisplay=a.hall>0?(r.halls[a.hall-1]?.name||('قاعة '+a.hall)):'احتياط';
+    html+='<tr><td>'+WEEK_NAMES[a.week-1]+'</td><td>'+esc(a.weekday)+'</td>'+
+     '<td>'+esc(hallDisplay)+'</td><td>'+roleLabel+'</td><td>'+(a.students||'—')+'</td></tr>';
+   });
+   html+='</tbody></table>';
+  }else html+='<p class="muted">لا توجد تكليفات.</p>';
+  html+='</div>';
+ });
+ $('cardsContent').innerHTML=html;
+}
+
+function saveVersion(){
+ if(!lastResult){alert('أنشئ التوزيع أولاً.');return;}
+ const arr=JSON.parse(localStorage.getItem(ARCHIVE_KEY)||'[]');
+ const name=prompt('اسم النسخة:',('نسخة '+new Date().toLocaleString()));
+ if(!name)return;
+ arr.push({id:'v'+Date.now(),name,savedAt:new Date().toISOString(),result:lastResult,form:currentForm()});
+ localStorage.setItem(ARCHIVE_KEY,JSON.stringify(arr.slice(-20)));
+ logAudit('حفظ نسخة',name);
+ renderArchive();alert('تم الحفظ.');
+}
+function renderArchive(){
+ const arr=JSON.parse(localStorage.getItem(ARCHIVE_KEY)||'[]');
+ if(!arr.length){$('archiveList').innerHTML='<p class="muted">لا توجد نسخ.</p>';return;}
+ $('archiveList').innerHTML=arr.slice().reverse().map(v=>
+  '<div class="archive-item"><div><b>'+esc(v.name)+'</b><div class="meta">'+
+  new Date(v.savedAt).toLocaleString()+' — '+esc(v.result?.college||'')+' / '+esc(v.result?.dept||'—')+
+  (v.result?.stage?' / '+esc(v.result.stage):'')+
+  '</div></div>'+
+  '<div><button class="small green" data-load-version="'+v.id+'">تحميل</button> '+
+  '<button class="small danger" data-del-version="'+v.id+'">حذف</button></div></div>').join('');
+ document.querySelectorAll('[data-load-version]').forEach(btn=>btn.addEventListener('click',()=>{
+  const a=JSON.parse(localStorage.getItem(ARCHIVE_KEY)||'[]');
+  const v=a.find(x=>x.id===btn.dataset.loadVersion);if(!v)return;
+  lastResult=v.result;
+  if(v.form)applyForm(v.form);
+  renderSchedule(lastResult);renderStats(lastResult);renderDays(lastResult);
+  renderComp(lastResult);renderCards(lastResult);
+  logAudit('تحميل نسخة',v.name);showPage('schedule');
+ }));
+ document.querySelectorAll('[data-del-version]').forEach(btn=>btn.addEventListener('click',()=>{
+  if(!confirm('حذف؟'))return;
+  const a=JSON.parse(localStorage.getItem(ARCHIVE_KEY)||'[]');
+  const idx=a.findIndex(x=>x.id===btn.dataset.delVersion);
+  if(idx>=0){a.splice(idx,1);localStorage.setItem(ARCHIVE_KEY,JSON.stringify(a));}
+  renderArchive();
+ }));
+}
+
+function addHistory(r){
+ try{
+  const arr=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');
+  arr.push({at:new Date().toISOString(),college:r.college,dept:r.dept,stage:r.stage,
+   examDays:r.examDays.length,weeks:r.weeks,
+   people:r.all.length,duties:r.all.reduce((n,p)=>n+p.weightedDays,0),
+   coverage:r.all.reduce((n,p)=>n+p.days,0)+'/'+(r.halls.reduce((n,h)=>n+h.total,0)*r.examDays.length),
+   seed:r.seedUsed});
+  localStorage.setItem(HISTORY_KEY,JSON.stringify(arr.slice(-100)));
+ }catch(e){}
+}
+function renderHistory(){
+ const arr=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');
+ if(!arr.length){$('historyContent').innerHTML='<p class="muted">لا يوجد سجل.</p>';return;}
+ let html='<h2>السجل التاريخي</h2><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>الكلية</th><th>القسم</th>'+
+  '<th>المرحلة</th><th>أسابيع</th><th>أيام</th><th>أشخاص</th><th>مراقبات</th><th>تغطية</th><th>الرقم المرجعي</th></tr></thead><tbody>';
+ arr.slice().reverse().forEach(h=>{
+  html+='<tr><td>'+new Date(h.at).toLocaleString()+'</td><td>'+esc(h.college||'—')+'</td><td>'+esc(h.dept||'—')+
+   '</td><td>'+esc(h.stage||'—')+'</td><td>'+h.weeks+
+   '</td><td>'+h.examDays+'</td><td>'+h.people+'</td><td>'+h.duties+'</td><td>'+esc(h.coverage)+'</td><td>'+esc(h.seed||'—')+'</td></tr>';
+ });
+ html+='</tbody></table></div>';
+ $('historyContent').innerHTML=html;
+}
+
+function renderAuditLog(){
+ const arr=JSON.parse(localStorage.getItem(AUDIT_KEY)||'[]');
+ if(!arr.length){$('auditContent').innerHTML='<p class="muted">لا توجد سجلات.</p>';return;}
+ let html='<h2>سجل التغييرات</h2><div class="table-wrap"><table><thead><tr><th>الوقت</th><th>الإجراء</th><th>التفاصيل</th></tr></thead><tbody>';
+ arr.slice().reverse().forEach(a=>{
+  html+='<tr><td>'+new Date(a.time).toLocaleString()+'</td><td><b>'+esc(a.action)+'</b></td><td>'+esc(a.detail||'—')+'</td></tr>';
+ });
+ html+='</tbody></table></div>';
+ $('auditContent').innerHTML=html;
+}
+
+function currentForm(){
+ const {names:hallNames,caps:hallCaps}=getHallDataRaw();
+ return{
+  college:$('college').value,
+  dept:$('dept').value,
+  stage:$('stage').value,
+  weeks:$('weeks').value,weekDays:getSelectedWeekDays(),
+  hallCount:$('hallCount').value,
+  hallNames,hallCaps,
+  mode:document.querySelector('input[name="mode"]:checked').value,
+  actualStudents:$('actualStudents').value,
+  distributeActual:$('distributeActual').checked,ratio:$('ratio').value,
+  hallTotals:$('hallTotals').value,hallStudents:$('hallStudents').value,
+  rebalanceHalls:$('rebalanceHalls').checked,minHallStaff:$('minHallStaff').checked,
+  smallHallMonitors:$('smallHallMonitors').checked,smallHallLimit:$('smallHallLimit').value,
+  supervisors:$('supervisors').value,teachers:$('teachers').value,
+  exemptions,holidays,reserveCount:$('reserveCount').value,
+  allowSwap:$('allowSwap').checked,allowMonitorAsSupervisor:$('allowMonitorAsSupervisor').checked,
+  maxDaysSup:$('maxDaysSup').value,maxDaysTeacher:$('maxDaysTeacher').value,
+  minDays:$('minDays').value,maxConsecutive:$('maxConsecutive').value,
+  maxPerWeek:$('maxPerWeek').value,seedValue:$('seedValue').value,
+  seedMode:$('seedMode').value,sameHallPenalty:$('sameHallPenalty').value,
+  examStart:($('examStart')&&$('examStart').value)||'',
+  compRecords:JSON.parse(JSON.stringify(compRecords))
+ };
+}
+function applyForm(d){
+ if(!d||typeof d!=='object')throw Error('بيانات غير صالحة.');
+
+ // Halls (new format + migration)
+ if(d.hallCount!=null){
+  $('hallCount').value=d.hallCount;
+  renderHallsList(d.hallNames||[],d.hallCaps||[]);
+ }else if(d.students){
+  const caps=String(d.students).split(',').map(x=>x.trim()).filter(Boolean);
+  $('hallCount').value=Math.max(1,caps.length);
+  renderHallsList(caps.map(()=>''),caps);
+ }else{
+  $('hallCount').value=4;
+  renderHallsList(['','','',''],['33','25','17','25']);
+ }
+
+ $('college').value=d.college??'';
+ $('dept').value=d.dept??'';
+ $('stage').value=d.stage??'';
+ $('weeks').value=d.weeks??1;
+ $('actualStudents').value=d.actualStudents??'';
+ $('distributeActual').checked=!!d.distributeActual;
+ $('ratio').value=d.ratio??10;
+ $('hallTotals').value=d.hallTotals??'3,2,2,2';
+ $('hallStudents').value=d.hallStudents??'';
+ $('rebalanceHalls').checked=d.rebalanceHalls!==false;
+ $('minHallStaff').checked=d.minHallStaff!==false;
+ $('smallHallMonitors').checked=d.smallHallMonitors!==false;
+ $('smallHallLimit').value=d.smallHallLimit??15;
+ $('supervisors').value=d.supervisors??'';
+ $('teachers').value=d.teachers??'';
+ exemptions=Array.isArray(d.exemptions)?d.exemptions:[];
+ holidays=Array.isArray(d.holidays)?d.holidays:[];
+ compRecords=(d.compRecords&&typeof d.compRecords==='object')?JSON.parse(JSON.stringify(d.compRecords)):{};
+ if($('examStart'))$('examStart').value=d.examStart||'';
+ $('reserveCount').value=d.reserveCount??0;
+ $('allowSwap').checked=!!d.allowSwap;
+ $('allowMonitorAsSupervisor').checked=!!d.allowMonitorAsSupervisor;
+ $('maxDaysSup').value=d.maxDaysSup??'';
+ $('maxDaysTeacher').value=d.maxDaysTeacher??'';
+ $('minDays').value=d.minDays??0;
+ $('maxConsecutive').value=d.maxConsecutive??'';
+ $('maxPerWeek').value=d.maxPerWeek??'';
+ $('seedValue').value=d.seedValue??'';
+ $('seedMode').value=d.seedMode??'stable';
+ $('sameHallPenalty').value=d.sameHallPenalty??10;
+ document.querySelector('input[name="mode"][value="'+(d.mode==='manual'?'manual':'auto')+'"]').checked=true;
+ let savedWeekDays=null;
+ if(Array.isArray(d.weekDays))savedWeekDays=d.weekDays;
+ renderWeekDaySelectors(savedWeekDays);
+ updateMode();refreshExemptionUI();renderHolidays();
+}
+function invalidate(){
+ try{localStorage.removeItem(RESULT_KEY);}catch(e){}
+ if(lastResult){
+  lastResult=null;
+  ['schedule','stats','days','cards','comp'].forEach(p=>{
+   const el=$(p+'Content');if(el)el.innerHTML='<p class="muted">لم يُنشأ التوزيع بعد.</p>';
+  });
+ }
+}
+function saveState(){
+ try{
+  localStorage.setItem(STORE,JSON.stringify({form:currentForm()}));
+  $('saveState').textContent='محفوظ: '+new Date().toLocaleTimeString();
+ }catch(e){$('saveState').textContent='تعذر الحفظ.';}
+}
+function saveResult(){
+ try{
+  if(lastResult)localStorage.setItem(RESULT_KEY,JSON.stringify(lastResult));
+  else localStorage.removeItem(RESULT_KEY);
+ }catch(e){}
+}
+function loadState(){
+ try{
+  const s=JSON.parse(localStorage.getItem(STORE)||'null');
+  if(s?.form)applyForm(s.form);
+ }catch(e){}
+ try{
+  const r=JSON.parse(localStorage.getItem(RESULT_KEY)||'null');
+  if(r&&r.rows&&r.all&&r.examDays){
+   lastResult=r;
+   renderSchedule(lastResult);renderStats(lastResult);renderDays(lastResult);
+   renderComp(lastResult);renderCards(lastResult);
+   renderHistory();
+  }
+ }catch(e){}
+}
+
+function download(name,blob){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
+}
+function csvExport(){
+ if(!lastResult){alert('أنشئ التوزيع أولاً.');return;}
+ const hasRes=lastResult.reserveCount>0;
+ const rows=[['الأسبوع','اليوم',...lastResult.halls.map(h=>esc(h.name||('القاعة '+h.hall))+(h.students!==null?' ('+h.students+')':'')+(h.noSupervisor?' دون مشرف':'')),...(hasRes?['احتياط']:[])]];
+ lastResult.rows.forEach(r=>rows.push([WEEK_NAMES[r.week-1],r.weekday,
+  ...r.halls.map(h=>[...(h.noSupervisor?[]:[h.head?(h.head.role==='supSwap'?'مشرف بالتبادل: ':'مشرف: ')+h.head.name:'نقص مشرف']),
+   ...h.monitors.map(m=>m?(m.role==='swap'?'مراقب بالتبادل: ':'مراقب: ')+m.name:'نقص مراقب')].join(' | ')),
+  ...(hasRes?[(r.reserves||[]).map(x=>x.name).join(' | ')||'—']:[])]));
+ const safe=v=>{let s=String(v);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+ download('جدول_المراقبات.csv',new Blob(['\ufeff'+rows.map(r=>r.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ logAudit('تصدير CSV','');
+}
+function xlsxExport(){
+ if(!lastResult){alert('أنشئ التوزيع أولاً.');return;}
+ const xmlEsc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const cell=v=>'<Cell><Data ss:Type="String">'+xmlEsc(v)+'</Data></Cell>';
+ const hasRes=lastResult.reserveCount>0;
+ const head=['الأسبوع','اليوم',...lastResult.halls.map(h=>h.name||('القاعة '+h.hall)),...(hasRes?['احتياط']:[])];
+ const rows=['<Row>'+head.map(cell).join('')+'</Row>'];
+ lastResult.rows.forEach(r=>{
+  const vals=[WEEK_NAMES[r.week-1],r.weekday];
+  r.halls.forEach(h=>{
+   const items=[];
+   if(!h.noSupervisor)items.push(h.head?(h.head.role==='supSwap'?'مشرف بالتبادل: ':'مشرف: ')+h.head.name:'نقص مشرف');
+   h.monitors.forEach(m=>items.push(m?(m.role==='swap'?'مراقب بالتبادل: ':'مراقب: ')+m.name:'نقص مراقب'));
+   vals.push(items.join(' | '));
+  });
+  if(hasRes)vals.push((r.reserves||[]).map(x=>x.name).join(' | ')||'—');
+  rows.push('<Row>'+vals.map(cell).join('')+'</Row>');
+ });
+ const xml='<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n'+
+  '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">'+
+  '<Worksheet ss:Name="المراقبات"><Table>'+rows.join('')+'</Table></Worksheet></Workbook>';
+ download('جدول_المراقبات.xls',new Blob([xml],{type:'application/vnd.ms-excel;charset=utf-8'}));
+ logAudit('تصدير Excel','');
+}
+function docxExport(){
+ if(!lastResult){alert('أنشئ التوزيع أولاً.');return;}
+ const content=$('scheduleContent').innerHTML;
+ const html='<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="UTF-8">'+
+  '<style>body{font-family:Tahoma;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #ccc;padding:4px;}th{background:#17365d;color:#fff;}.schedule-header{text-align:center;border-bottom:2px solid #17365d;padding-bottom:4px;margin-bottom:6px;}.schedule-title{font-size:16px;font-weight:900;}.schedule-meta{font-size:12px;font-weight:700;}</style>'+
+  '</head><body dir="rtl">'+content+'</body></html>';
+ download('جدول_المراقبات.doc',new Blob(['\ufeff'+html],{type:'application/msword;charset=utf-8'}));
+ logAudit('تصدير Word','');
+}
+
+function updateMode(){
+ const manual=document.querySelector('input[name="mode"]:checked').value==='manual';
+ $('autoMode').hidden=manual;$('manualMode').hidden=!manual;refreshPreview();
+}
+
+const FORM_FIELDS=['college','dept','stage','weeks','examStart','actualStudents','ratio','distributeActual','hallTotals','hallStudents','rebalanceHalls','minHallStaff','smallHallMonitors','smallHallLimit','supervisors','teachers','reserveCount','allowSwap','allowMonitorAsSupervisor','maxDaysSup','maxDaysTeacher','minDays','maxConsecutive','maxPerWeek','seedValue','seedMode','sameHallPenalty'];
+FORM_FIELDS.forEach(id=>{
+ const el=$(id);if(!el)return;
+ const h=()=>{invalidate();refreshPreview();saveState();};
+ el.addEventListener('input',h);el.addEventListener('change',h);
+});
+document.querySelectorAll('input[name="mode"]').forEach(x=>x.addEventListener('change',updateMode));
+$('weeks').addEventListener('input',()=>{renderWeekDaySelectors();refreshPreview();refreshExemptionUI();saveState();});
+$('supervisors').addEventListener('input',refreshExemptionUI);
+$('weeksDays').addEventListener('change',()=>{invalidate();refreshPreview();saveState();});
+
+$('hallCount').addEventListener('input',()=>{
+ const {names,caps}=getHallDataRaw();
+ renderHallsList(names,caps);
+ invalidate();refreshPreview();saveState();
+});
+$('hallCount').addEventListener('blur',()=>{
+ const val=Math.max(1,Math.min(20,Number($('hallCount').value)||1));
+ if(String(val)!==$('hallCount').value)$('hallCount').value=val;
+});
+$('hallsList').addEventListener('input',()=>{
+ invalidate();refreshPreview();saveState();
+});
+
+$('addHolidayBtn').addEventListener('click',()=>{
+ const date=$('holidayDate').value;
+ const name=$('holidayName').value.trim()||'عطلة';
+ if(!date){alert('أدخل التاريخ.');return;}
+ if(holidays.some(h=>h.date===date)){alert('مضاف سابقاً.');return;}
+ holidays.push({date,name});
+ logAudit('إضافة عطلة',date+' — '+name);
+ $('holidayDate').value='';$('holidayName').value='';
+ renderHolidays();invalidate();saveState();
+});
+$('holidaysList').addEventListener('click',e=>{
+ const btn=e.target.closest('[data-del-holiday]');if(!btn)return;
+ holidays.splice(Number(btn.dataset.delHoliday),1);
+ logAudit('حذف عطلة','');renderHolidays();invalidate();saveState();
+});
+
+$('exemptionDays').addEventListener('click',e=>{
+ const btn=e.target.closest('.day-chip');if(!btn)return;
+ selectedExemptionDay=btn.dataset.day;
+ document.querySelectorAll('.day-chip').forEach(b=>b.classList.toggle('selected',b===btn));
+});
+$('addExemptionBtn').addEventListener('click',()=>{
+ const name=$('exemptionName').value;
+ const week=$('exemptionWeek').value?Number($('exemptionWeek').value):null;
+ if(!name||!selectedExemptionDay){
+  $('exemptionMessage').innerHTML='<div class="status bad">اختر المشرف واليوم.</div>';return;
+ }
+ if(exemptions.some(e=>e.name===name&&e.day===selectedExemptionDay&&e.week===week)){
+  $('exemptionMessage').innerHTML='<div class="status bad">مضاف سابقاً.</div>';return;
+ }
+ exemptions.push({name,day:selectedExemptionDay,week});
+ logAudit('إضافة إعفاء',name+' — '+selectedExemptionDay+(week?' ('+WEEK_NAMES[week-1]+')':''));
+ $('exemptionMessage').innerHTML='<div class="status ok">تمت الإضافة.</div>';
+ invalidate();renderExemptions();saveState();
+});
+$('exemptionsList').addEventListener('click',e=>{
+ const btn=e.target.closest('[data-del-exemption]');if(!btn)return;
+ exemptions.splice(Number(btn.dataset.delExemption),1);
+ logAudit('حذف إعفاء','');invalidate();renderExemptions();saveState();
+});
+
+$('generateBtn').addEventListener('click',generate);
+$('generateBtn2').addEventListener('click',generate);
+$('cancelBtn').addEventListener('click',()=>{cancelRequested=true;logAudit('إلغاء الحساب','');});
+$('validateBtn').addEventListener('click',()=>{
+ try{
+  const c=collect();
+  message('المدخلات سليمة: '+c.weeks+' أسبوع، '+c.examDays.length+' يوم، '+c.halls.length+' قاعة، '+
+   c.supervisors.length+' مشرف، '+c.teachers.length+' مراقب.','ok');
+ }catch(e){message(e.message,'bad');}
+});
+
+$('csvBtn').addEventListener('click',csvExport);
+$('xlsxBtn').addEventListener('click',xlsxExport);
+$('docxBtn').addEventListener('click',docxExport);
+$('saveVersionBtn').addEventListener('click',saveVersion);
+$('compareBtn').addEventListener('click',()=>{
+ const arr=JSON.parse(localStorage.getItem(ARCHIVE_KEY)||'[]');
+ if(arr.length<2){alert('تحتاج نسختين.');return;}
+ const names=arr.map((v,i)=>i+': '+v.name).join('\n');
+ const a=prompt('رقم الأولى:\n'+names);
+ const b=prompt('رقم الثانية:\n'+names);
+ if(a===null||b===null)return;
+ const v1=arr[Number(a)],v2=arr[Number(b)];
+ if(!v1||!v2)return;
+ let html='<h3>مقارنة: '+esc(v1.name)+' ↔ '+esc(v2.name)+'</h3><table><thead><tr><th>الجانب</th><th>'+
+  esc(v1.name)+'</th><th>'+esc(v2.name)+'</th></tr></thead><tbody>';
+ const row=(l,x,y)=>html+='<tr><td>'+l+'</td><td>'+esc(x)+'</td><td>'+esc(y)+'</td></tr>';
+ row('الكلية',v1.result?.college||'—',v2.result?.college||'—');
+ row('القسم',v1.result?.dept||'—',v2.result?.dept||'—');
+ row('المرحلة',v1.result?.stage||'—',v2.result?.stage||'—');
+ row('الأسابيع',v1.result?.weeks||'—',v2.result?.weeks||'—');
+ row('أيام الامتحان',v1.result?.examDays?.length||0,v2.result?.examDays?.length||0);
+ row('الأشخاص',v1.result?.all?.length||0,v2.result?.all?.length||0);
+ row('مجموع المراقبات',v1.result?.all?.reduce((n,p)=>n+p.weightedDays,0)||0,
+  v2.result?.all?.reduce((n,p)=>n+p.weightedDays,0)||0);
+ row('الرقم المرجعي للتوزيع',v1.result?.seedUsed||'—',v2.result?.seedUsed||'—');
+ html+='</tbody></table>';
+ $('compareContent').innerHTML=html;
+});
+
+$('backupBtn').addEventListener('click',()=>download('نسخة_المراقبات_v31.json',
+ new Blob([JSON.stringify({version:'3.2',form:currentForm()},null,2)],{type:'application/json;charset=utf-8'})));
+$('restoreBtn').addEventListener('click',()=>$('restoreFile').click());
+$('restoreFile').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const d=JSON.parse(reader.result);
+   applyForm(d.form);invalidate();saveState();
+   alert('تمت الاستعادة. أعد إنشاء التوزيع.');
+   logAudit('استعادة نسخة','');
+  }catch(err){alert('تعذرت الاستعادة: '+err.message);}
+ };
+ reader.readAsText(file,'UTF-8');e.target.value='';
+});
+$('clearBtn').addEventListener('click',()=>{
+ if(confirm('مسح جميع البيانات؟ (الأرشيف يبقى)')){
+  localStorage.removeItem(STORE);localStorage.removeItem(RESULT_KEY);location.reload();
+ }
+});
+$('clearAuditBtn').addEventListener('click',()=>{
+ if(!confirm('مسح السجل؟'))return;
+ localStorage.removeItem(AUDIT_KEY);renderAuditLog();
+});
+
+$('modalCloseBtn').addEventListener('click',closeEditModal);
+$('cancelEditBtn').addEventListener('click',closeEditModal);
+$('editSearch').addEventListener('input',e=>renderEditList(e.target.value));
+$('editList').addEventListener('click',e=>{
+ const item=e.target.closest('[data-pick-name]');if(!item)return;
+ applyManualEdit(item.dataset.pickName);
+});
+$('editModal').addEventListener('click',e=>{
+ if(e.target===$('editModal'))closeEditModal();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('editModal').hidden)closeEditModal();
+});
+
+window.addEventListener('beforeprint',()=>{
+ const printClasses=['print-settings','print-exemptions','print-schedule','print-stats','print-days','print-comp','print-cards','print-archive','print-history','print-audit'];
+ if(printClasses.some(c=>document.body.classList.contains(c)))return;
+ const activePage=document.querySelector('.page.active');
+ if(activePage){
+  const name=activePage.id.replace('Page','');
+  document.body.classList.add('print-'+name);
+  document.body.dataset.autoPrint='1';
+ }
+});
+window.addEventListener('afterprint',()=>{
+ if(document.body.dataset.autoPrint==='1'){
+  ['print-settings','print-exemptions','print-schedule','print-stats','print-days','print-comp','print-cards','print-archive','print-history','print-audit']
+   .forEach(c=>document.body.classList.remove(c));
+  delete document.body.dataset.autoPrint;
+ }
+});
+
+/* ===================== INIT ===================== */
+renderWeekDaySelectors();
+$('hallCount').value=4;
+renderHallsList(['','','',''],['33','25','17','25']);
+loadState();
+updateMode();
+refreshPreview();
+refreshExemptionUI();
+renderHolidays();
+renderArchive();
+renderHistory();
+renderAuditLog();
+</script>
+</body>
+</html>
